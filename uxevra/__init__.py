@@ -1,0 +1,82 @@
+"""UXEVRA's portable, deterministic core.
+
+The package intentionally has no runtime dependencies so adapter packages can
+reuse it in constrained agent environments.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, Iterable, List
+
+
+KNOWN_CAPABILITIES = {
+    "research": {"web_search", "browser", "http"},
+    "image_generation": {"image_generation", "imagegen"},
+    "project_memory": {"filesystem", "persistent_storage"},
+    "external_orchestration": {"subagents", "tool_calling"},
+}
+
+
+def detect_capabilities(environment: Dict[str, Any]) -> Dict[str, bool]:
+    """Return explicitly detected capabilities; unknown tools grant nothing."""
+    available = set(environment.get("available_tools", []))
+    return {
+        name: bool(available.intersection(required))
+        for name, required in KNOWN_CAPABILITIES.items()
+    }
+
+
+def route_request(request: str) -> Dict[str, List[str] | str]:
+    """Select the smallest relevant module set from deterministic keywords."""
+    text = request.lower()
+    categories = (
+        ("quality", ("audit", "accessibility", "usability", "quality", "heuristic")),
+        ("motion", ("motion", "animation", "transition", "prototype")),
+        ("research", ("research", "interview", "competitor", "evidence")),
+        ("engineering", ("system", "token", "component", "implementation")),
+        ("creative", ("ui", "ux", "wireframe", "visual", "creative")),
+    )
+    primary = next((name for name, words in categories if any(word in text for word in words)), "creative")
+    modules = [primary]
+    if primary in {"quality", "research", "creative", "engineering"}:
+        modules.append("knowledge")
+    return {"primary_module": primary, "modules": modules}
+
+
+def evaluate_release(
+    version: str, evidence: Dict[str, bool], platform_installation_verified: bool
+) -> Dict[str, Any]:
+    """Apply release gates without promoting unverified platform support."""
+    required = ("structural", "utilities", "fixtures", "packaging")
+    blockers = [f"missing {gate} evidence" for gate in required if not evidence.get(gate)]
+    if version.startswith("1.") and not platform_installation_verified:
+        blockers.append("platform installation evidence is required for a stable 1.x release")
+    return {"approved": not blockers, "blockers": blockers}
+
+
+def authorize_action(action: str, explicitly_authorized: bool) -> Dict[str, str]:
+    """Keep external writes and irreversible actions behind explicit consent."""
+    guarded = {"github_push", "publish_release", "send_message", "delete_data", "purchase"}
+    if action in guarded and not explicitly_authorized:
+        return {"decision": "require_approval", "reason": "external or irreversible action"}
+    return {"decision": "allow", "reason": "within local or authorized scope"}
+
+
+def merge_memory(*collections: Iterable[Dict[str, str]]) -> List[Dict[str, str]]:
+    """Merge key/value evidence, retaining the latest dated record per key."""
+    latest: Dict[str, Dict[str, str]] = {}
+    for collection in collections:
+        for item in collection:
+            key = item["key"]
+            if key not in latest or item.get("updated_at", "") > latest[key].get("updated_at", ""):
+                latest[key] = dict(item)
+    return [latest[key] for key in sorted(latest)]
+
+
+__all__ = [
+    "authorize_action",
+    "detect_capabilities",
+    "evaluate_release",
+    "merge_memory",
+    "route_request",
+]

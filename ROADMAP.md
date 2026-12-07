@@ -1,0 +1,21 @@
+# UXEVRA Roadmap
+
+The roadmap is approved direction, not a claim that each release exists.
+
+| Version | Focus | Exit evidence | Status |
+| --- | --- | --- | --- |
+| 0.1.0 | Portable core and safety model | Core tests + packaging | In progress |
+| 0.2.0 | Research and knowledge fixtures | Cited research templates + fixtures | Planned |
+| 0.3.0 | Creative/UI/UX playbooks | Accessible design-review fixtures | Planned |
+| 0.4.0 | Motion and experimental R&D | Reduced-motion and experiment gates | Planned |
+| 0.5.0 | Design engineering and systems | Token/component fixtures | Planned |
+| 0.6.0 | Tool/skill orchestration | Capability and handoff fixtures | Planned |
+| 0.7.0 | Workflows and shared memory | Concurrent-memory conflict fixtures | Planned |
+| 0.8.0 | Quality scoring/auditing | Calibrated scoring fixtures | Planned |
+| 0.9.0 | Adapter packages | Per-host installation smoke tests | Planned |
+| 1.0.0-rc.1 | Integrated release candidate | All non-host gates | Planned |
+| 1.0.0-rc.2 | Cross-host release candidate | Host smoke evidence | Planned |
+| 1.0.0 | Stable | All acceptance evidence retained | Blocked until evidence |
+
+No release is promoted only because its files exist. Tags are created only
+after that version's recorded gates pass.
