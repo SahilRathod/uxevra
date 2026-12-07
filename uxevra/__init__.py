@@ -93,11 +93,36 @@ def summarize_evidence(records: Iterable[Dict[str, str]]) -> Dict[str, List[str]
     return summary
 
 
+def normalize_evidence(records: Iterable[Dict[str, str]]) -> Dict[str, List[Any]]:
+    """Normalize evidence text while reporting trust-affecting omissions."""
+    normalized = []
+    findings = []
+    identifiers = set()
+    for record in records:
+        item = dict(record)
+        identifier = str(item.get("id", "unidentified")).strip() or "unidentified"
+        kind = str(item.get("kind", "inference")).strip().lower() or "inference"
+        item["id"] = identifier
+        item["kind"] = kind
+        item["claim"] = str(item.get("claim", "")).strip()
+        item["source"] = str(item.get("source", "")).strip()
+        if identifier in identifiers:
+            findings.append(f"{identifier}: duplicate evidence identifier")
+        identifiers.add(identifier)
+        if kind == "claim" and not item["source"]:
+            findings.append(f"{identifier}: source is required for claims")
+        if not item["claim"]:
+            findings.append(f"{identifier}: claim is required")
+        normalized.append(item)
+    return {"records": normalized, "findings": findings}
+
+
 __all__ = [
     "authorize_action",
     "detect_capabilities",
     "evaluate_release",
     "merge_memory",
+    "normalize_evidence",
     "route_request",
     "summarize_evidence",
     "validate_evidence",

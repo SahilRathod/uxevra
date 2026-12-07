@@ -1,6 +1,6 @@
 # UXEVRA — Universal Design Intelligence
 
-> **Status:** v0.1.0 foundation. Private-by-default repository. Brand identity, visual design, licensing, and any unapproved numerical policy are proposed, not decided.
+> **Status:** v0.2.0 research and knowledge utilities. Private-by-default repository. Brand identity, visual design, licensing, and any unapproved numerical policy are proposed, not decided.
 
 UXEVRA is a portable Agent Skills core for research-led, original, accessible, and build-aware design work. It is designed to run where a host can load `SKILL.md`, including Antigravity, Claude/Claude Code, ChatGPT/Codex, and other capable AI environments.
 
@@ -12,6 +12,7 @@ UXEVRA is a portable Agent Skills core for research-led, original, accessible, a
 - Module routing for Research, Creative, Experience, Motion, Engineer, Audit, Labs, Memory, Connect, and Guard work.
 - Host adapters that add instructions only when their platform capabilities exist.
 - A self-contained validation script that checks the v0.1.0 structure.
+- Deterministic evidence normalization plus research brief and fixture assets.
 
 ## Start here
 

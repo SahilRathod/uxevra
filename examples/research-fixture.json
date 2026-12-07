@@ -1,0 +1,14 @@
+[
+  {
+    "id": "E-1",
+    "kind": "observation",
+    "claim": "Three supplied session notes describe a pause at address entry.",
+    "source": "session-notes"
+  },
+  {
+    "id": "E-2",
+    "kind": "inference",
+    "claim": "Address autocomplete may reduce friction.",
+    "source": "session-notes"
+  }
+]

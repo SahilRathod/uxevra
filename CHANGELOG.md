@@ -2,6 +2,12 @@
 
 All notable changes are recorded here.
 
+## 0.2.0 — Research and knowledge
+
+- Added deterministic evidence normalization that preserves observations,
+  claims, inferences, and their source requirements.
+- Added a decision-focused research brief and a clearly labeled fixture.
+
 ## 0.1.0 — Foundation
 
 - Added the portable UXEVRA Agent Skills core.

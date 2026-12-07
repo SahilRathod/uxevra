@@ -6,6 +6,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
 
 class PackagingTests(unittest.TestCase):
@@ -16,8 +17,8 @@ class PackagingTests(unittest.TestCase):
             cwd=ROOT,
             check=True,
         )
-        wheel = output / "uxevra-0.1.0-py3-none-any.whl"
+        wheel = output / f"uxevra-{VERSION}-py3-none-any.whl"
         self.assertTrue(wheel.is_file())
         with zipfile.ZipFile(wheel) as archive:
             self.assertIn("uxevra/__init__.py", archive.namelist())
-            self.assertIn("uxevra-0.1.0.dist-info/METADATA", archive.namelist())
+            self.assertIn(f"uxevra-{VERSION}.dist-info/METADATA", archive.namelist())
