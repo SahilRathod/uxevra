@@ -1,42 +1,47 @@
-# UXEVRA
+# UXEVRA — Universal Design Intelligence
 
-**Universal Design Intelligence** — a portable, evidence-gated Agent Skill
-for research, UI/UX, design systems, quality auditing, and project memory.
+> **Status:** v0.1.0 foundation. Private-by-default repository. Brand identity, visual design, licensing, and any unapproved numerical policy are proposed, not decided.
 
-UXEVRA starts with a small deterministic core instead of claiming autonomous
-design judgments as facts. It routes only the modules a request needs, detects
-what the host actually provides, preserves evidence in an inspectable memory
-format, and blocks stable-release claims without acceptance evidence.
+UXEVRA is a portable Agent Skills core for research-led, original, accessible, and build-aware design work. It is designed to run where a host can load `SKILL.md`, including Antigravity, Claude/Claude Code, ChatGPT/Codex, and other capable AI environments.
 
-## What is in 0.1.0
+## What is included
 
-- A dependency-free Python core for capability detection, request routing,
-  release gates, autonomy boundaries, and memory merging.
-- A portable `SKILL.md`, host adapter manifests, and progressively loaded
-  module instructions.
-- Research, creative/UI/UX, motion/R&D, engineering/systems, orchestration,
-  workflow/memory, and quality module seeds with reusable templates.
-- Unit tests for deterministic behavior and a no-dependency packaging check.
+- A platform-neutral `SKILL.md` entry point with progressive references.
+- Constitutional guardrails for originality, accessibility, user intent, evidence, and honest limitations.
+- A capability-aware autonomy and decision model.
+- Module routing for Research, Creative, Experience, Motion, Engineer, Audit, Labs, Memory, Connect, and Guard work.
+- Host adapters that add instructions only when their platform capabilities exist.
+- A self-contained validation script that checks the v0.1.0 structure.
 
-## Quick start
+## Start here
 
-Read `SKILL.md` in an agent host. For a local core check:
+1. Let your host discover `SKILL.md`.
+2. State the design outcome, available artifacts, delivery format, and constraints.
+3. UXEVRA detects available capabilities, chooses the least-invasive useful workflow, and reports any fallback before claiming it performed an unavailable action.
 
-```sh
-python -m unittest discover -s tests -v
-python -m pip install --no-deps .
+## Repository map
+
+```text
+SKILL.md                 portable entry point
+SRS.md                   consolidated requirements and twelve-phase roadmap
+core/                    governance, autonomy, decisions, routing, capabilities
+adapters/                optional host guidance; no proprietary runtime required
+references/              progressively loaded module guidance
+tests/validate.ps1       structural validation
 ```
 
-No platform installation is claimed for this milestone. See `ROADMAP.md` and
-`CHANGELOG.md` for the distinction between implemented and planned work.
+## Compatibility contract
 
-## Principles
+The core uses Markdown and plain-language behavioral contracts only. It does not assume a browser, filesystem, terminal, image generation, Figma, web search, plugins, memory, or subagents. When a requested capability is absent, it supplies the strongest truthful fallback: reasoning from provided context, a manual procedure, or a clearly labeled limitation.
 
-- Evidence before conclusions; label inference and unknowns.
-- Load only the modules needed for the task.
-- Never infer permission for external writes, publishing, purchases, or data
-  deletion.
-- Use no required paid service or runtime dependency.
+## Installation note
 
-See [SRS.md](SRS.md) for requirements and [ROADMAP.md](ROADMAP.md) for release
-gates.
+Each host has its own installation/discovery mechanism. Copying this repository into a host-specific skills location is an integration step, not evidence that the host loaded or executed it. Live host installation is intentionally untested in v0.1.0.
+
+## License and branding
+
+No license has been selected. No logo, color system, trademark status, or public distribution decision is implied by this repository.
+
+## Versioning
+
+`VERSION` is the current release line. Changes are recorded in `CHANGELOG.md`.

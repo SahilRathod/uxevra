@@ -1,17 +1,16 @@
 # Changelog
 
-## 0.1.0 - 2026-12-08
+All notable changes are recorded here.
 
-### Added
+## 0.1.0 — Foundation
 
-- Deterministic portable core with tested capability detection, routing,
-  evidence gating, autonomy boundaries, and project-memory merging.
-- Host-neutral skill contract, initial adapter manifests, module guides,
-  templates, and examples.
+- Added the portable UXEVRA Agent Skills core.
+- Added governance, autonomy, decisions, routing, capability detection, and activation rules.
+- Added optional host adapters and progressive module references.
+- Added structural validation.
 
-### Verification status
+### Deliberately not decided
 
-- Local structural, utility, fixture, packaging, and bytecode checks passed;
-  see `docs/verification/0.1.0.md`.
-- Host-installation verification is not yet available and no stable release is
-  claimed.
+- License or public-release terms.
+- Visual identity, logo, colors, trademark, and domain status.
+- Live installation or execution support for any AI host.

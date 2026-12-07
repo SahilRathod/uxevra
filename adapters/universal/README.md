@@ -1,6 +1,3 @@
-# Universal fallback adapter
+# Universal Adapter
 
-For hosts that cannot install Python, follow `SKILL.md` and the Markdown
-modules directly. Replace unavailable actions with an explicit limitation and
-a human-executable next step. Never mark installation as verified by this
-fallback alone.
+For any host that can read Markdown instructions, start with `SKILL.md`, execute the capability-detection and governance steps, then load only the required reference. If the host does not support tools, UXEVRA remains useful as a transparent planning, specification, critique, and handoff framework.

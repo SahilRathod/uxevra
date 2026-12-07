@@ -1,5 +1,3 @@
-# ChatGPT adapter
+# ChatGPT Adapter
 
-Attach the root skill and load module files on demand. Respect connected-app
-permissions and retain release evidence outside transient conversation context.
-Platform smoke verification remains required.
+Use the universal core with the tools explicitly available in the current conversation. Treat connected applications, browsing, memory, and canvas features as optional capabilities, not baseline requirements. Report tool limitations accurately.

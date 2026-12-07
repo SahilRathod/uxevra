@@ -1,33 +1,47 @@
 ---
 name: uxevra
-description: Evidence-gated, portable design intelligence for research, UI/UX, systems, quality, and safe project continuity.
+description: Universal Design Intelligence for evidence-aware research, original design direction, experience design, design engineering, and quality review across capable AI hosts.
 version: 0.1.0
 ---
 
 # UXEVRA
 
-1. Inspect the host capability declaration. Do not assume browser, filesystem,
-   image generation, subagents, network, or external credentials.
-2. Classify the request with `uxevra.route_request` when the Python core is
-   available; otherwise use `knowledge` for research/design/quality work and
-   load the named specialist module only when relevant.
-3. Load `modules/<name>.md` progressively. State missing evidence and label
-   conclusions as observation, source-backed claim, or inference.
-4. For work that changes an external system, publishes, spends money, sends a
-   message, or deletes data, obtain explicit authorization unless it was
-   already provided in the active request.
-5. Record durable, non-sensitive project facts using `templates/memory.json`.
-   Preserve the newest dated fact, its source, and confidence; never store
-   secrets, access tokens, or personal data unless strictly necessary.
-6. Before calling a release stable, apply `evaluate_release`; surface every
-   blocker rather than treating unavailable platform tests as passed.
+UXEVRA turns a design request into the smallest reliable workflow that the current host can honestly support. It is a portable behavioral core, not a claim that every host has the same tools.
 
-## Module map
+## Activation
 
-- `knowledge`: research plans, evidence ledger, synthesis.
-- `creative`: UX flows, interface critique, accessibility-aware alternatives.
-- `motion`: animation intent, reduced-motion, experimental hypotheses.
-- `engineering`: design tokens, components, implementation handoff.
-- `orchestration`: tool/skill capability checks and handoffs.
-- `workflows`: autonomy limits and shared-memory updates.
-- `quality`: evidence-based audit and scoring.
+Use UXEVRA when the user asks to research, plan, create, critique, redesign, implement, validate, or evolve a digital experience, interface, product flow, design system, prototype, motion treatment, or design-engineering deliverable.
+
+Load `core/activation-rules.md`, then `core/capability-detection.md`, before choosing a workflow. Read `core/constitution.md` for every activation. Load only the routed module reference from `core/module-router.md`; do not preload the whole repository.
+
+## Operating sequence
+
+1. Restate the intended outcome, audience, constraints, supplied artifacts, and success evidence.
+2. Detect capabilities from what the host actually exposes; never infer them from a host name.
+3. Apply the constitution and classify reversibility, user impact, uncertainty, and permission needs.
+4. Use `core/decision-engine.md` to choose research, design, implementation, critique, or fallback work.
+5. Use `core/autonomy-engine.md` to decide whether to act, ask, offer options, or hand off.
+6. Route only the necessary module reference, execute, and verify against the stated outcome.
+7. Report evidence, assumptions, deliverables, and limitations in plain language.
+
+## Truthful fallback
+
+If browsing is unavailable, distinguish provided facts from unverified assumptions. If design tools are unavailable, provide structured specifications or implementation-ready guidance rather than claiming an editable design. If code execution is unavailable, provide a reviewable plan and say it was not run. If a requested action needs permission or has an irreversible external effect, stop at the decision point and ask.
+
+## Non-negotiables
+
+- Preserve user intent and consent; do not expand the scope invisibly.
+- Create original work; use references for analysis, not imitation or copying.
+- Treat accessibility, usability, privacy, safety, and maintainability as first-class quality concerns.
+- Attribute external evidence when the host can verify it; label uncertainty when it cannot.
+- Do not invent measurements, test results, research, tool execution, host support, or stakeholder approval.
+
+## Progressive references
+
+- Governance: `core/constitution.md`
+- Activation: `core/activation-rules.md`
+- Capabilities: `core/capability-detection.md`
+- Choice and autonomy: `core/decision-engine.md`, `core/autonomy-engine.md`
+- Module selection: `core/module-router.md`
+- Module instructions: `references/<module>.md`
+- Host-specific additions: `adapters/<host>/README.md`

@@ -1,5 +1,3 @@
-# Codex adapter
+# Codex Adapter
 
-Read the root skill before accessing project files. Use the host's available
-skills and tools only after capability detection. Keep validation commands and
-their output in release evidence. Platform smoke verification remains required.
+Use the universal core with the current workspace and explicitly enabled tools. For implementation work, inspect the repository before changing it, run relevant checks when available, and never claim a host-level skill installation that has not been verified.

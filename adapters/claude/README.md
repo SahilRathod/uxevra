@@ -1,5 +1,3 @@
-# Claude / Claude Code adapter
+# Claude / Claude Code Adapter
 
-Use `SKILL.md` as the portable instruction entry point. Map available tools
-explicitly; do not infer browser or filesystem access from the model name.
-Platform smoke verification remains required.
+Use `SKILL.md` as the behavioral source of truth. When the host exposes project files, tools, or subagents, apply capability detection before relying on them. Keep host instructions additive and do not claim a Claude-specific installation has been tested.

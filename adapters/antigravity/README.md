@@ -1,5 +1,3 @@
-# Antigravity adapter
+# Antigravity Adapter
 
-Load the root `SKILL.md`, pass the host's declared tools to capability
-detection, and keep module files as on-demand context. Verify installation in
-an actual Antigravity environment before calling this adapter verified.
+Use the portable core first. If Antigravity exposes workspace, terminal, browser, or design capabilities in the active session, detect and use only those that are actually available. Do not infer installation paths, plugins, or live execution support from this adapter.
