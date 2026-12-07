@@ -127,9 +127,20 @@ def build_ux_review(scenario: Dict[str, str]) -> Dict[str, List[str] | str]:
     }
 
 
+def build_motion_spec(intent: str, reduced_motion: bool) -> Dict[str, str]:
+    """Describe motion without making the outcome depend on animation."""
+    purpose = intent.strip()
+    return {
+        "purpose": purpose,
+        "motion": "none" if reduced_motion else "brief transition",
+        "equivalent": f"Text status: {purpose}",
+    }
+
+
 __all__ = [
     "authorize_action",
     "build_ux_review",
+    "build_motion_spec",
     "detect_capabilities",
     "evaluate_release",
     "merge_memory",

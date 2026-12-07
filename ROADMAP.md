@@ -6,8 +6,8 @@ The roadmap is approved direction, not a claim that each release exists.
 | --- | --- | --- | --- |
 | 0.1.0 | Portable core and safety model | Core tests + packaging | Validated |
 | 0.2.0 | Research and knowledge fixtures | Cited research templates + fixtures | Validated |
-| 0.3.0 | Creative/UI/UX playbooks | Accessible design-review fixtures | Local validation pending |
-| 0.4.0 | Motion and experimental R&D | Reduced-motion and experiment gates | Planned |
+| 0.3.0 | Creative/UI/UX playbooks | Accessible design-review fixtures | Validated |
+| 0.4.0 | Motion and experimental R&D | Reduced-motion and experiment gates | Local validation pending |
 | 0.5.0 | Design engineering and systems | Token/component fixtures | Planned |
 | 0.6.0 | Tool/skill orchestration | Capability and handoff fixtures | Planned |
 | 0.7.0 | Workflows and shared memory | Concurrent-memory conflict fixtures | Planned |

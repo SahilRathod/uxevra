@@ -2,6 +2,11 @@
 
 All notable changes are recorded here.
 
+## 0.4.0 — Motion and experimental R&D
+
+- Added deterministic motion specifications with an explicit text equivalent.
+- Added portable motion and experiment planning guidance.
+
 ## 0.3.0 — Creative and UI/UX
 
 - Added a deterministic UX review gate for task, keyboard, empty, error,
