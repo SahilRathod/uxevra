@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes are recorded here.
+
+## 0.1.0 — Foundation
+
+- Added the portable UXEVRA Agent Skills core.
+- Added governance, autonomy, decisions, routing, capability detection, and activation rules.
+- Added optional host adapters and progressive module references.
+- Added structural validation.
+
+### Deliberately not decided
+
+- License or public-release terms.
+- Visual identity, logo, colors, trademark, and domain status.
+- Live installation or execution support for any AI host.
