@@ -2,6 +2,11 @@
 
 All notable changes are recorded here.
 
+## 0.5.0 — Design engineering and systems
+
+- Added semantic token and accessible component-state validation.
+- Added a portable component specification template.
+
 ## 0.4.0 — Motion and experimental R&D
 
 - Added deterministic motion specifications with an explicit text equivalent.

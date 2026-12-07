@@ -137,6 +137,21 @@ def build_motion_spec(intent: str, reduced_motion: bool) -> Dict[str, str]:
     }
 
 
+def validate_design_system(tokens: Dict[str, str], components: Iterable[Dict[str, Any]]) -> Dict[str, List[str] | str]:
+    """Require semantic tokens and accessible component state coverage."""
+    findings = []
+    if not any(name.startswith("color.") for name in tokens):
+        findings.append("semantic color token is required")
+    for component in components:
+        name = str(component.get("name", "component"))
+        states = set(component.get("states", []))
+        if not component.get("semantic_role"):
+            findings.append(f"{name}: semantic_role is required")
+        if "focus" not in states:
+            findings.append(f"{name}: focus state is required")
+    return {"status": "ready" if not findings else "needs_input", "findings": findings}
+
+
 __all__ = [
     "authorize_action",
     "build_ux_review",
@@ -148,4 +163,5 @@ __all__ = [
     "route_request",
     "summarize_evidence",
     "validate_evidence",
+    "validate_design_system",
 ]
