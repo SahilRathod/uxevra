@@ -73,10 +73,32 @@ def merge_memory(*collections: Iterable[Dict[str, str]]) -> List[Dict[str, str]]
     return [latest[key] for key in sorted(latest)]
 
 
+def validate_evidence(records: Iterable[Dict[str, str]]) -> List[str]:
+    """Report unsourced claims without treating observations as invalid research."""
+    findings = []
+    for record in records:
+        if record.get("kind") == "claim" and not record.get("source"):
+            findings.append(f"{record.get('id', 'unidentified')}: source is required for claims")
+    return findings
+
+
+def summarize_evidence(records: Iterable[Dict[str, str]]) -> Dict[str, List[str]]:
+    """Keep observations and inferences separate in a decision summary."""
+    summary = {"observations": [], "claims": [], "inferences": []}
+    for record in records:
+        kind = record.get("kind", "inference")
+        bucket = "inferences" if kind == "inference" else f"{kind}s"
+        if bucket in summary:
+            summary[bucket].append(record.get("claim", ""))
+    return summary
+
+
 __all__ = [
     "authorize_action",
     "detect_capabilities",
     "evaluate_release",
     "merge_memory",
     "route_request",
+    "summarize_evidence",
+    "validate_evidence",
 ]
