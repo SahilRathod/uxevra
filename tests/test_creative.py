@@ -37,3 +37,38 @@ class ResearchNormalizationTests(unittest.TestCase):
         )
 
 
+class UXReviewTests(unittest.TestCase):
+    def test_accepts_review_with_keyboard_and_non_motion_paths(self):
+        from uxevra import build_ux_review
+
+        result = build_ux_review(
+            {
+                "task": "Complete a purchase",
+                "keyboard_path": "Tab reaches cart, address, payment, and confirmation in order.",
+                "empty_state": "An empty cart explains how to add an item.",
+                "error_state": "Invalid card details receive an inline text error.",
+                "contrast_status": "measured",
+                "reduced_motion": "The confirmation is understandable without animation.",
+            }
+        )
+
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["blockers"], [])
+
+    def test_blocks_review_missing_an_accessible_error_state(self):
+        from uxevra import build_ux_review
+
+        result = build_ux_review(
+            {
+                "task": "Complete a purchase",
+                "keyboard_path": "Tab reaches the checkout control.",
+                "empty_state": "An empty cart explains how to add an item.",
+                "contrast_status": "measured",
+                "reduced_motion": "The result is understandable without animation.",
+            }
+        )
+
+        self.assertEqual(result["status"], "needs_input")
+        self.assertEqual(result["blockers"], ["error_state is required"])
+
+

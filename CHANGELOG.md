@@ -2,6 +2,12 @@
 
 All notable changes are recorded here.
 
+## 0.3.0 — Creative and UI/UX
+
+- Added a deterministic UX review gate for task, keyboard, empty, error,
+  contrast, and reduced-motion paths.
+- Added a portable review template and strengthened creative guidance.
+
 ## 0.2.0 — Research and knowledge
 
 - Added deterministic evidence normalization that preserves observations,

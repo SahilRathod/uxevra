@@ -117,8 +117,19 @@ def normalize_evidence(records: Iterable[Dict[str, str]]) -> Dict[str, List[Any]
     return {"records": normalized, "findings": findings}
 
 
+def build_ux_review(scenario: Dict[str, str]) -> Dict[str, List[str] | str]:
+    """Reject incomplete UX reviews before they are treated as acceptance evidence."""
+    required = ("task", "keyboard_path", "empty_state", "error_state", "contrast_status", "reduced_motion")
+    blockers = [field for field in required if not str(scenario.get(field, "")).strip()]
+    return {
+        "status": "ready" if not blockers else "needs_input",
+        "blockers": [f"{field} is required" for field in blockers],
+    }
+
+
 __all__ = [
     "authorize_action",
+    "build_ux_review",
     "detect_capabilities",
     "evaluate_release",
     "merge_memory",

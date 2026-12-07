@@ -1,7 +1,7 @@
 ---
 name: uxevra
 description: Universal Design Intelligence for evidence-aware research, original design direction, experience design, design engineering, and quality review across capable AI hosts.
-version: 0.2.0
+version: 0.3.0
 ---
 
 # UXEVRA
