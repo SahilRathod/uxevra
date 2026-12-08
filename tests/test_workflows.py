@@ -17,3 +17,16 @@ class HandoffTests(unittest.TestCase):
 
         self.assertEqual(result["mode"], "prepare_external_action")
         self.assertEqual(result["requires_permission"], True)
+
+
+class MemoryConflictTests(unittest.TestCase):
+    def test_preserves_conflicting_same_day_sourced_memory(self):
+        from uxevra import merge_memory_records
+
+        result = merge_memory_records(
+            [{"key": "persona", "value": "new customers", "source": "brief", "updated_at": "2026-12-08"}],
+            [{"key": "persona", "value": "administrators", "source": "interview", "updated_at": "2026-12-08"}],
+        )
+
+        self.assertEqual(result["conflicts"], ["persona"])
+        self.assertEqual(len(result["records"]), 2)

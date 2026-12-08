@@ -164,6 +164,20 @@ def plan_handoff(request: str, capabilities: Iterable[str]) -> Dict[str, Any]:
     return {"mode": "reasoned_handoff", "requires_permission": False}
 
 
+def merge_memory_records(*collections: Iterable[Dict[str, str]]) -> Dict[str, List[Any]]:
+    """Keep equally recent sourced alternatives visible for a human decision."""
+    records = [dict(item) for collection in collections for item in collection]
+    newest = {}
+    for item in records:
+        key = item["key"]
+        newest[key] = max(newest.get(key, ""), item.get("updated_at", ""))
+    retained = [item for item in records if item.get("updated_at", "") == newest[item["key"]]]
+    conflicts = sorted(
+        key for key in newest if len({item.get("value") for item in retained if item["key"] == key}) > 1
+    )
+    return {"records": retained, "conflicts": conflicts}
+
+
 __all__ = [
     "authorize_action",
     "build_ux_review",
@@ -171,6 +185,7 @@ __all__ = [
     "detect_capabilities",
     "evaluate_release",
     "merge_memory",
+    "merge_memory_records",
     "normalize_evidence",
     "plan_handoff",
     "route_request",

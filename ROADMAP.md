@@ -9,8 +9,8 @@ The roadmap is approved direction, not a claim that each release exists.
 | 0.3.0 | Creative/UI/UX playbooks | Accessible design-review fixtures | Validated |
 | 0.4.0 | Motion and experimental R&D | Reduced-motion and experiment gates | Validated |
 | 0.5.0 | Design engineering and systems | Token/component fixtures | Validated |
-| 0.6.0 | Tool/skill orchestration | Capability and handoff fixtures | Local validation pending |
-| 0.7.0 | Workflows and shared memory | Concurrent-memory conflict fixtures | Planned |
+| 0.6.0 | Tool/skill orchestration | Capability and handoff fixtures | Validated |
+| 0.7.0 | Workflows and shared memory | Concurrent-memory conflict fixtures | Local validation pending |
 | 0.8.0 | Quality scoring/auditing | Calibrated scoring fixtures | Planned |
 | 0.9.0 | Adapter packages | Per-host installation smoke tests | Planned |
 | 1.0.0-rc.1 | Integrated release candidate | All non-host gates | Planned |

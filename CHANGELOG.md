@@ -2,6 +2,11 @@
 
 All notable changes are recorded here.
 
+## 0.7.0 — Workflows and shared memory
+
+- Added conflict-preserving memory merges for equally recent sourced records.
+- Added a minimal durable-memory record template.
+
 ## 0.6.0 — External intelligence and orchestration
 
 - Added a least-privilege handoff planner that gates external actions.
