@@ -14,8 +14,8 @@ $missing = $requiredFiles | Where-Object { -not (Test-Path (Join-Path $root $_))
 if ($missing) { throw "Missing required UXEVRA files: $($missing -join ', ')" }
 
 $version = (Get-Content -Raw (Join-Path $root 'VERSION')).Trim()
-if ($version -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
-  throw 'VERSION must use a semantic release identifier.'
+if ($version -notmatch '^\d+\.\d+\.\d+(?:[-.]?(?:rc|a|b)\.?\d+)?$') {
+  throw 'VERSION must use a release identifier such as 1.0.0 or 1.0.0rc1.'
 }
 
 $skill = Get-Content -Raw (Join-Path $root 'SKILL.md')

@@ -2,6 +2,12 @@
 
 All notable changes are recorded here.
 
+## 1.0.0-rc.1 — Integrated local candidate
+
+- Integrated the validated local roadmap modules and portable host assets.
+- Added an offline portable-skill bundle and explicit rc.2/stable evidence gates.
+- Kept stable release blocked until actual cross-host smoke evidence is retained.
+
 ## 0.9.0 — Portable platform adapters
 
 - Added deterministic host adapter manifests that reject unknown hosts.

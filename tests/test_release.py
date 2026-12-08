@@ -1,0 +1,49 @@
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ReleaseGateTests(unittest.TestCase):
+    def test_local_release_candidate_does_not_claim_host_evidence(self):
+        from uxevra import evaluate_release
+
+        result = evaluate_release(
+            "1.0.0-rc.1",
+            {"structural": True, "utilities": True, "fixtures": True, "packaging": True},
+            platform_installation_verified=False,
+        )
+
+        self.assertTrue(result["approved"])
+
+    def test_cross_host_candidate_requires_actual_host_evidence(self):
+        from uxevra import evaluate_release
+
+        result = evaluate_release(
+            "1.0.0-rc.2",
+            {"structural": True, "utilities": True, "fixtures": True, "packaging": True},
+            platform_installation_verified=False,
+        )
+
+        self.assertFalse(result["approved"])
+        self.assertEqual(result["blockers"], ["platform installation evidence is required for rc.2 or stable"])
+
+
+class PortableBundleTests(unittest.TestCase):
+    def test_offline_builder_creates_portable_skill_bundle(self):
+        output = ROOT / "work" / "bundles"
+        subprocess.run(
+            [sys.executable, "scripts/build_bundle.py", "--output", str(output)],
+            cwd=ROOT,
+            check=True,
+        )
+        bundle = output / "uxevra-1.0.0rc1-skill.zip"
+        self.assertTrue(bundle.is_file())
+        with zipfile.ZipFile(bundle) as archive:
+            self.assertIn("uxevra/SKILL.md", archive.namelist())
+            self.assertIn("uxevra/docs/SMOKE-TESTS.md", archive.namelist())
+            self.assertIn("uxevra/adapters/claude/README.md", archive.namelist())

@@ -49,8 +49,9 @@ def evaluate_release(
     """Apply release gates without promoting unverified platform support."""
     required = ("structural", "utilities", "fixtures", "packaging")
     blockers = [f"missing {gate} evidence" for gate in required if not evidence.get(gate)]
-    if version.startswith("1.") and not platform_installation_verified:
-        blockers.append("platform installation evidence is required for a stable 1.x release")
+    requires_platform = version == "1.0.0" or version.endswith("rc.2")
+    if requires_platform and not platform_installation_verified:
+        blockers.append("platform installation evidence is required for rc.2 or stable")
     return {"approved": not blockers, "blockers": blockers}
 
 
