@@ -2,6 +2,11 @@
 
 All notable changes are recorded here.
 
+## 0.6.0 — External intelligence and orchestration
+
+- Added a least-privilege handoff planner that gates external actions.
+- Added a portable, reviewable handoff packet template.
+
 ## 0.5.0 — Design engineering and systems
 
 - Added semantic token and accessible component-state validation.

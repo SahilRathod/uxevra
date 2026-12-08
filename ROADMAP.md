@@ -8,8 +8,8 @@ The roadmap is approved direction, not a claim that each release exists.
 | 0.2.0 | Research and knowledge fixtures | Cited research templates + fixtures | Validated |
 | 0.3.0 | Creative/UI/UX playbooks | Accessible design-review fixtures | Validated |
 | 0.4.0 | Motion and experimental R&D | Reduced-motion and experiment gates | Validated |
-| 0.5.0 | Design engineering and systems | Token/component fixtures | Local validation pending |
-| 0.6.0 | Tool/skill orchestration | Capability and handoff fixtures | Planned |
+| 0.5.0 | Design engineering and systems | Token/component fixtures | Validated |
+| 0.6.0 | Tool/skill orchestration | Capability and handoff fixtures | Local validation pending |
 | 0.7.0 | Workflows and shared memory | Concurrent-memory conflict fixtures | Planned |
 | 0.8.0 | Quality scoring/auditing | Calibrated scoring fixtures | Planned |
 | 0.9.0 | Adapter packages | Per-host installation smoke tests | Planned |

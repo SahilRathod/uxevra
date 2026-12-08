@@ -152,6 +152,18 @@ def validate_design_system(tokens: Dict[str, str], components: Iterable[Dict[str
     return {"status": "ready" if not findings else "needs_input", "findings": findings}
 
 
+def plan_handoff(request: str, capabilities: Iterable[str]) -> Dict[str, Any]:
+    """Select a reviewable handoff and keep externally visible work gated."""
+    text = request.lower()
+    available = set(capabilities)
+    external = any(word in text for word in ("publish", "send", "deploy", "purchase"))
+    if external:
+        return {"mode": "prepare_external_action", "requires_permission": True}
+    if "filesystem" in available:
+        return {"mode": "local_review", "requires_permission": False}
+    return {"mode": "reasoned_handoff", "requires_permission": False}
+
+
 __all__ = [
     "authorize_action",
     "build_ux_review",
@@ -160,6 +172,7 @@ __all__ = [
     "evaluate_release",
     "merge_memory",
     "normalize_evidence",
+    "plan_handoff",
     "route_request",
     "summarize_evidence",
     "validate_evidence",
