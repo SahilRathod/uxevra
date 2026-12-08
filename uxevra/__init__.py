@@ -178,6 +178,20 @@ def merge_memory_records(*collections: Iterable[Dict[str, str]]) -> Dict[str, Li
     return {"records": retained, "conflicts": conflicts}
 
 
+def score_audit(findings: Iterable[Dict[str, str]]) -> Dict[str, int]:
+    """Prioritize evidenced findings without presenting the score as compliance."""
+    weights = {"critical": 4, "high": 3, "medium": 2, "low": 1}
+    score = 0
+    unscored = 0
+    for finding in findings:
+        severity = finding.get("severity", "").lower()
+        if not str(finding.get("evidence", "")).strip() or severity not in weights:
+            unscored += 1
+        else:
+            score += weights[severity]
+    return {"score": score, "unscored": unscored}
+
+
 __all__ = [
     "authorize_action",
     "build_ux_review",
@@ -189,6 +203,7 @@ __all__ = [
     "normalize_evidence",
     "plan_handoff",
     "route_request",
+    "score_audit",
     "summarize_evidence",
     "validate_evidence",
     "validate_design_system",

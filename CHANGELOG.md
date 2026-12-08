@@ -2,6 +2,11 @@
 
 All notable changes are recorded here.
 
+## 0.8.0 — Quality scoring and auditing
+
+- Added evidence-weighted deterministic audit prioritization.
+- Added a scorecard template that retains unknowns and verification needs.
+
 ## 0.7.0 — Workflows and shared memory
 
 - Added conflict-preserving memory merges for equally recent sourced records.
