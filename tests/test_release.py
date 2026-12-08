@@ -6,6 +6,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
 
 class ReleaseGateTests(unittest.TestCase):
@@ -41,7 +42,7 @@ class PortableBundleTests(unittest.TestCase):
             cwd=ROOT,
             check=True,
         )
-        bundle = output / "uxevra-1.0.0rc1-skill.zip"
+        bundle = output / f"uxevra-{VERSION}-skill.zip"
         self.assertTrue(bundle.is_file())
         with zipfile.ZipFile(bundle) as archive:
             self.assertIn("uxevra/SKILL.md", archive.namelist())

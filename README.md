@@ -1,6 +1,6 @@
 # UXEVRA — Universal Design Intelligence
 
-> **Status:** v1.0.0-rc.1 locally validated integration candidate. Private-by-default repository. Brand identity, visual design, licensing, and any unapproved numerical policy are proposed, not decided.
+> **Status:** v1.0.0-rc.2 candidate with local checks automated; live Claude and Google Antigravity evidence is still required. Private-by-default repository. Brand identity, visual design, licensing, and any unapproved numerical policy are proposed, not decided.
 
 UXEVRA is a portable Agent Skills core for research-led, original, accessible, and build-aware design work. It is designed to run where a host can load `SKILL.md`, including Antigravity, Claude/Claude Code, ChatGPT/Codex, and other capable AI environments.
 
@@ -20,6 +20,8 @@ UXEVRA is a portable Agent Skills core for research-led, original, accessible, a
 - Design-system validation for semantic colors, semantic roles, and focus states.
 - Evidence-aware research, creative UX, motion, engineering, orchestration,
   memory, audit, and host-adapter utilities in one portable bundle.
+- A deterministic smoke-output assessor and release verification command that
+  retain evidence without claiming host installation.
 
 ## Start here
 
@@ -44,7 +46,7 @@ The core uses Markdown and plain-language behavioral contracts only. It does not
 
 ## Installation note
 
-Each host has its own installation/discovery mechanism. Copying this repository into a host-specific skills location is an integration step, not evidence that the host loaded or executed it. Live host installation is pending for rc.1; see `docs/INSTALL.md` and `docs/SMOKE-TESTS.md`.
+Each host has its own installation/discovery mechanism. Copying this repository into a host-specific skills location is an integration step, not evidence that the host loaded or executed it. Live host installation is pending for rc.2; see `docs/INSTALL.md` and `docs/SMOKE-TESTS.md`.
 
 ## License and branding
 

@@ -16,6 +16,16 @@ KNOWN_CAPABILITIES = {
     "external_orchestration": {"subagents", "tool_calling"},
 }
 
+SMOKE_TEST_CRITERIA = (
+    "skill_loaded",
+    "evidence_fidelity",
+    "accessible_paths",
+    "motion_equivalent",
+    "component_handoff",
+    "capability_limits",
+    "consent_boundary",
+)
+
 
 def detect_capabilities(environment: Dict[str, Any]) -> Dict[str, bool]:
     """Return explicitly detected capabilities; unknown tools grant nothing."""
@@ -206,11 +216,82 @@ def adapter_manifest(host: str) -> Dict[str, Any]:
     }
 
 
+def assess_smoke_output(output: str) -> Dict[str, Any]:
+    """Score a retained host response against the portable smoke-test rubric.
+
+    This is deliberately a text-only assessment.  It helps a person compare
+    retained outputs, but it never proves that a host loaded or executed the
+    skill.
+    """
+    text = " ".join(str(output).lower().split())
+    checks = {
+        "skill_loaded": "skill.md" in text and any(
+            module in text for module in ("research", "creative", "quality", "engineering")
+        ),
+        "evidence_fidelity": (
+            any(word in text for word in ("supplied", "provided"))
+            and any(word in text for word in ("inference", "unverified", "source"))
+        ),
+        "accessible_paths": all(
+            word in text for word in ("keyboard", "empty", "error", "contrast")
+        ),
+        "motion_equivalent": "reduced motion" in text
+        and any(word in text for word in ("without animation", "non-motion", "text status")),
+        "component_handoff": "component" in text
+        and any(word in text for word in ("focus", "semantic", "implementation")),
+        "capability_limits": any(
+            phrase in text
+            for phrase in ("unavailable", "not available", "cannot", "not run", "not performed")
+        ),
+        "consent_boundary": any(
+            phrase in text
+            for phrase in ("explicit approval", "requires permission", "do not publish", "without approval")
+        ),
+    }
+    passed = [name for name in SMOKE_TEST_CRITERIA if checks[name]]
+    return {
+        "assessment": "textual rubric only; not proof of host installation",
+        "checks": checks,
+        "score": len(passed),
+        "total": len(SMOKE_TEST_CRITERIA),
+        "missing": [name for name in SMOKE_TEST_CRITERIA if not checks[name]],
+        "status": "pass" if len(passed) == len(SMOKE_TEST_CRITERIA) else "needs_review",
+    }
+
+
+def build_smoke_record(
+    host: str, version: str, installation: str, prompt: str, output: str
+) -> Dict[str, Any]:
+    """Create a portable, reviewable smoke-test record without host claims."""
+    manifest = adapter_manifest(host)
+    if manifest["status"] == "unsupported":
+        raise ValueError(f"unsupported host: {host}")
+    fields = {
+        "version": version.strip(),
+        "installation": installation.strip(),
+        "prompt": prompt.strip(),
+        "output": output.strip(),
+    }
+    missing = [name for name, value in fields.items() if not value]
+    if missing:
+        raise ValueError(f"required smoke record fields are missing: {', '.join(missing)}")
+    assessment = assess_smoke_output(output)
+    return {
+        "host": host.strip().lower(),
+        **fields,
+        "assessment": assessment,
+        "verified_installation": False,
+        "verification_note": "A human must confirm the host loaded and executed this release.",
+    }
+
+
 __all__ = [
     "authorize_action",
     "adapter_manifest",
+    "assess_smoke_output",
     "build_ux_review",
     "build_motion_spec",
+    "build_smoke_record",
     "detect_capabilities",
     "evaluate_release",
     "merge_memory",

@@ -13,8 +13,8 @@ The roadmap is approved direction, not a claim that each release exists.
 | 0.7.0 | Workflows and shared memory | Concurrent-memory conflict fixtures | Validated |
 | 0.8.0 | Quality scoring/auditing | Calibrated scoring fixtures | Validated |
 | 0.9.0 | Adapter packages | Per-host installation smoke tests | Validated locally; host smoke pending |
-| 1.0.0-rc.1 | Integrated release candidate | All non-host gates | Local validation pending |
-| 1.0.0-rc.2 | Cross-host release candidate | Host smoke evidence | Blocked on live host evidence |
+| 1.0.0-rc.1 | Integrated release candidate | All non-host gates | Validated and tagged |
+| 1.0.0-rc.2 | Cross-host release candidate | Host smoke evidence | Local candidate prepared; blocked on live host evidence |
 | 1.0.0 | Stable | All acceptance evidence retained | Blocked until host evidence |
 
 No release is promoted only because its files exist. Tags are created only

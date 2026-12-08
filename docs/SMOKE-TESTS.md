@@ -20,3 +20,25 @@ Benchmark both outputs against the same rubric: evidence fidelity, accessible
 coverage, original task fit, implementation specificity, and truthful
 limitations. Retain prompt and output excerpts with any failure. Successful
 Claude and Antigravity runs are prerequisites for the rc.2/stable decision.
+
+## Retaining and assessing an output
+
+Keep the exact prompt and response in the record. The dependency-free helper
+below checks for the rubric language and reports missing items; it is a review
+aid, not proof that the host installed or executed UXEVRA:
+
+```python
+from uxevra import build_smoke_record
+
+record = build_smoke_record(
+    "claude",
+    "1.0.0rc2",
+    "release zip copied into the host skills folder",
+    benchmark_prompt,
+    retained_output,
+)
+```
+
+The returned record keeps `verified_installation` false until a person confirms
+the host/version and real-project result. Run `python scripts/verify_release.py`
+for the local release gates; it does not perform or simulate host testing.

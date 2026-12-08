@@ -2,6 +2,17 @@
 
 All notable changes are recorded here.
 
+## 1.0.0-rc.2 — Cross-host candidate (pending live evidence)
+
+- Added a deterministic smoke-output assessor for the shared Claude and
+  Antigravity benchmark.
+- Added `build_smoke_record` for retaining prompts, outputs, and pending
+  verification status without asserting that a host installed the skill.
+- Added `scripts/verify_release.py` for repeatable local tests, structural
+  validation, bytecode compilation, and offline package inspection.
+- Kept the rc.2 and stable release gates blocked until real host evidence is
+  retained; no host or public-release claim is made.
+
 ## 1.0.0-rc.1 — Integrated local candidate
 
 - Integrated the validated local roadmap modules and portable host assets.

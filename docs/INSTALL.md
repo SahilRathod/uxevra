@@ -25,3 +25,7 @@ Codex adapter is additive to the current workspace/tool permissions.
 
 No adapter authorizes web access, external writes, or persistence merely from
 its name. Use `docs/SMOKE-TESTS.md` to record actual results.
+
+For local validation before a host test, run `python scripts/verify_release.py`.
+It builds the offline wheel and skill bundle, checks that the wheel imports from
+a clean extraction, and leaves rc.2/stable host gates pending.
