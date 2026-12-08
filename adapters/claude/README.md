@@ -1,3 +1,2 @@
-# Claude / Claude Code Adapter
-
-Use `SKILL.md` as the behavioral source of truth. When the host exposes project files, tools, or subagents, apply capability detection before relying on them. Keep host instructions additive and do not claim a Claude-specific installation has been tested.
+# Claude / Claude Code adapter
+Use the same SKILL.md and relative references through the host's supported skills mechanism or project file fallback. Confirm discovery by opening the actual entry point and a selected reference; record host, model, commit and method. Detect filesystem, terminal, browser, design and agent tools independently. If code execution is unavailable, provide specifications and test steps, not invented runs. Preserve project artifacts for another host. For live acceptance use the same brief and evidence rubric as Antigravity and retain actual outputs and limitations. No Claude host acceptance is claimed by this adapter.

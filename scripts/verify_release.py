@@ -31,6 +31,8 @@ def _normalise_release(version: str) -> str:
         return version[:-3] + "-rc.1"
     if version.endswith("rc2"):
         return version[:-3] + "-rc.2"
+    if version.endswith("rc3"):
+        return version[:-3] + "-rc.3"
     return version
 
 
@@ -120,7 +122,7 @@ def verify(output: Path) -> dict[str, object]:
             if name != "release_gate" and "passed" in item
         ),
         "stable_release": False,
-        "note": "rc.2 and stable require retained live Claude and Antigravity evidence.",
+        "note": "rc.2, rc.3 and stable require retained live Claude and Antigravity evidence.",
     }
     return report
 

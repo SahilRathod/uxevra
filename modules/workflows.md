@@ -1,9 +1,2 @@
-# Autonomous Workflows and Shared Memory
-
-Use for longer workflows, checkpoints, and continuity. Divide work into
-reversible local analysis, externally visible changes, and irreversible
-actions. Continue the first category autonomously. For the others, proceed
-only with task-scope authorization and surface material scope changes. Store
-only durable, non-sensitive facts with source, confidence, and date. Resolve
-conflicts by preserving competing evidence or selecting the newest sourced
-record—never silently overwriting it.
+# Recursive workflow
+For major work use Discover, Analyse, Research, Strategize, Explore, Design, Engineer, Experience, Audit, Refine, Validate, Learn. Select only relevant stages for minor tasks. Establish requirement IDs and criteria before implementation; track each as planned, implemented, verified, blocked or rejected with evidence. At every review, rank defects, identify root cause, repair within authorization and rerun the affected tests. Verify regression on critical flows. Use finite iterations and stop when required gates pass or a real blocker, budget or diminishing returns is documented. Do not loop endlessly. Deliver source changes, test commands and results, before/after criteria, unresolved risks and next action. Browser-blocked visual cases remain not tested even when DOM tests pass.

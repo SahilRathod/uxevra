@@ -1,8 +1,2 @@
-# Quality Scoring and Auditing
-
-Use for heuristic review, design critique, quality gates, and release checks.
-Score only criteria with observable evidence. For each issue include severity,
-affected task, evidence, recommendation, and verification method. A score is
-a prioritization aid, not proof of compliance. Mark inaccessible tests,
-unknown environments, and subjective calls explicitly. Stable releases require
-recorded structural, utility, behavioral, packaging, and platform evidence.
+# Quality intelligence
+Apply references/audit.md. Keep the existing score_audit defect-priority sum separate from evaluate_quality's multidimensional assessment. Specify weights, rating anchors, evidence and mandatory gates before scoring. Report assessed weighted score, coverage, unknowns, blockers and acceptance eligibility independently. A verified failed critical gate cannot be offset by beauty or performance. Recheck fixed defects using the original test; maintain comparable before/after dimensions. Use templates/quality-assessment.json as a starting point, not as proof. The Python utilities validate structured inputs, not actual screenshots or human judgments.

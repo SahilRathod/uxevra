@@ -1,7 +1,7 @@
 ---
 name: uxevra
 description: Universal Design Intelligence for evidence-aware research, original design direction, experience design, design engineering, and quality review across capable AI hosts.
-version: 1.0.0-rc.2
+version: 1.0.0-rc.3
 ---
 
 # UXEVRA
@@ -12,7 +12,7 @@ UXEVRA turns a design request into the smallest reliable workflow that the curre
 
 Use UXEVRA when the user asks to research, plan, create, critique, redesign, implement, validate, or evolve a digital experience, interface, product flow, design system, prototype, motion treatment, or design-engineering deliverable.
 
-Load `core/activation-rules.md`, then `core/capability-detection.md`, before choosing a workflow. Read `core/constitution.md` for every activation. Load only the routed module reference from `core/module-router.md`; do not preload the whole repository.
+Load `core/activation-rules.md`, then `core/capability-detection.md`, before choosing a workflow. Read `core/constitution.md` for every activation. For substantial or cross-disciplinary work, consult core/intelligence-pillars.md and core/agency.md to assign responsibilities and define evidence. Load only the routed module reference from `core/module-router.md`; do not preload the whole repository.
 
 ## Operating sequence
 
@@ -22,7 +22,8 @@ Load `core/activation-rules.md`, then `core/capability-detection.md`, before cho
 4. Use `core/decision-engine.md` to choose research, design, implementation, critique, or fallback work.
 5. Use `core/autonomy-engine.md` to decide whether to act, ask, offer options, or hand off.
 6. Route only the necessary module reference, execute, and verify against the stated outcome.
-7. Report evidence, assumptions, deliverables, and limitations in plain language.
+7. For substantial work, review the relevant pillars, document defects, refine and rerun tests; use references/audit.md for evidence coverage and mandatory gates.
+8. Report evidence, assumptions, deliverables, and limitations in plain language.
 
 ## Truthful fallback
 

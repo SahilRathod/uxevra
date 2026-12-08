@@ -1,3 +1,2 @@
-# Labs Module
-
-Use for explicitly experimental work. State the hypothesis, expected signal, reversibility, safety constraints, and what would make the experiment inconclusive. Do not silently move an experiment into production or present it as validated.
+# Experimental R&D
+Frame the experiment as a testable hypothesis with a user or creative benefit. Compare at least one simpler alternative for major effects. Define a bounded prototype, known device/tool constraints, measurable success criteria, potential accessibility and performance risks, and a static or simpler fallback. Try isolated proof-of-concept before touching a production flow. Collect actual measurements or mark them unavailable; distinguish browser metrics from static reasoning. Adopt only if benefit and acceptance evidence justify complexity. Record rejected experiments and lessons for the next project.

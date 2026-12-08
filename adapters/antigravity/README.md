@@ -1,3 +1,2 @@
-# Antigravity Adapter
-
-Use the portable core first. If Antigravity exposes workspace, terminal, browser, or design capabilities in the active session, detect and use only those that are actually available. Do not infer installation paths, plugins, or live execution support from this adapter.
+# Antigravity adapter
+Use the same portable SKILL.md and its relative files. The NOVA RC2 benchmark report says the package was read from a project-local .agents/skills/uxevra folder. That is a reported installation, not universal compatibility evidence. Verify the current host's supported location and record the installed commit. Probe workspace access, terminal, Python/Node tools and browser integration separately. If the browser reports DevToolsActivePort missing, mark live visual, viewport and frame timing tests blocked; use static/DOM checks only for their actual scope, and provide manual browser retest steps. Do not change browser security settings or access user profiles without permission. Capture real screenshots and task observations when available. Retest all critical cases and the RC3 smoke checklist.

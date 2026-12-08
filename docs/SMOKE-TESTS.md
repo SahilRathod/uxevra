@@ -42,3 +42,6 @@ record = build_smoke_record(
 The returned record keeps `verified_installation` false until a person confirms
 the host/version and real-project result. Run `python scripts/verify_release.py`
 for the local release gates; it does not perform or simulate host testing.
+
+## RC3 NOVA regression benchmark
+Use the original NOVA creative workspace brief on the same project or an identical baseline. Confirm the installed commit and explicit twelve-pillar map. Compare the five previously partial phases: specialist role outputs, task evidence with actual browser distinction, motion choreography and real performance evidence, recursive fix/retest, and weighted quality plus evidence coverage and mandatory gates. Test contrast pairs, focus containment/restoration, Escape, malformed local data, invalid color tokens, responsive overflow at representative viewport widths, reduced motion and real interactions. Report unavailable browser/assistive tools as not tested. Keep the exact host outputs, prompt, screenshots and logs where possible. RC3 and stable require human-confirmed live acceptance on both hosts, not text keywords or an earlier RC2 success.

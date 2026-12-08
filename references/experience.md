@@ -1,3 +1,10 @@
-# Experience Module
-
-Map goals, users, contexts, flows, information architecture, states, feedback, errors, recovery, and accessibility needs. Design for understandable paths and task completion. Make assumptions visible; test or invite review where user behavior is uncertain.
+# Experience intelligence
+Start with user goals and context, not a list of screens. Separate observed needs, secondary research and simulated hypotheses. For each primary task define entry conditions, success outcome, steps, decisions, system feedback, errors, recovery, exit and re-entry.
+## Information architecture
+Group by user goal, name categories using familiar vocabulary, keep important destinations discoverable, and expose orientation/current location. For a dense workspace, map global navigation versus contextual actions; test findability rather than count menus. For each route consider direct link, back, refresh, permissions, loading, empty, populated, error and offline states where relevant.
+## Evaluation
+Use heuristic review for visibility of status, match to real language, user control, consistency, error prevention, recognition over recall, flexibility, minimalism, recovery and help. Inspect cognitive load by counting avoidable choices, memory demands and repeated entries; explain impact rather than invent thresholds. Build a task walkthrough with expected and observed outcomes; track completion, errors, recovery, and time only when actually measured. Simulated personas generate hypotheses, never human research evidence.
+## Accessibility
+Test keyboard-only operation, visible focus and logical order, modal focus containment/restoration, Escape dismissal, input labels and programmatic errors, status announcements, semantic roles, text and essential-control contrast, zoom/reflow, touch targets and reduced motion. A screen-reader pass requires a real assistive-technology test; DOM assertions are supporting evidence only. See [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for applicable criteria.
+## Test protocol
+Record task ID, initial state, steps, expected outcome, observed outcome, method (browser, DOM, static, human), evidence locator and result. Use representative 390/768/1440px viewports as examples, plus content-driven breakpoints and zoom. Check overflow with real browser metrics if available. Distinguish an intentional demo from real authentication, payment or syncing. When browser access fails, record the exact blocker, perform safe alternative tests and retain browser-specific cases as not tested.

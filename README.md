@@ -4,11 +4,15 @@
 
 A portable UI/UX design intelligence skill for AI assistants and coding agents.
 
-`Release: 1.0.0-rc.2 candidate` · `Skill ID: uxevra` · `Core: Markdown` · `Optional utilities: Python 3.9+`
+`Release: 1.0.0-rc.3 candidate` · `Skill ID: uxevra` · `Core: Markdown` · `Optional utilities: Python 3.9+`
 
-> **Release status:** The repository contains an untagged RC2 candidate. RC1 is the latest validated and tagged integration milestone recorded by the project. Live Claude and Google Antigravity acceptance tests are still required before RC2 can be promoted and V1.0.0 declared stable. See the [verification record](docs/verification/1.0.0-rc.2-pending.md).
+> **Release status:** RC3 is an untagged intelligence-enhancement candidate based on the submitted NOVA Antigravity RC2 benchmark. RC1 remains the latest tagged integration milestone. RC3 local and live Claude/Antigravity acceptance evidence is pending. See [RC3 verification](docs/verification/1.0.0-rc.3-pending.md).
 
 [What is UXEVRA?](#what-is-uxevra) · [Intelligence architecture](#intelligence-architecture) · [Quick start](#quick-start) · [Utilities](#optional-python-utilities) · [Testing](#testing-and-release-validation) · [Roadmap](#development-roadmap)
+
+## What's new in RC3
+
+The NOVA benchmark showed strong governance but shallow design intelligence. RC3 adds [explicit specialist roles](core/agency.md), [all twelve intelligence pillars](core/intelligence-pillars.md), deeper visual, UX, motion, research and engineering playbooks, and structured quality assessment with evidence coverage and mandatory critical gates. New Python helpers include `evaluate_quality`, `contrast_ratio`, `validate_contrast_pairs`, `validate_task_evidence` and `validate_motion_plan`. They validate supplied data; they cannot independently inspect a browser or prove compliance. See [RC3 verification](docs/verification/1.0.0-rc.3-pending.md) for evidence and limits.
 
 ## What is UXEVRA?
 
@@ -155,7 +159,7 @@ git clone https://github.com/SahilRathod/uxevra.git
 cd uxevra
 ```
 
-For a reproducible RC2 candidate evaluation, record the exact commit you test using:
+For a reproducible RC3 candidate evaluation, record the exact commit you test using:
 
 ```sh
 git rev-parse HEAD
@@ -205,7 +209,7 @@ Python is not required to read or apply the Markdown core. To generate the skill
 python scripts/build_bundle.py --output dist
 ```
 
-The current version generates `dist/uxevra-1.0.0rc2-skill.zip`, with an enclosing `uxevra/` directory. The archive contains the Markdown skill, core, references, modules, templates, adapters and installation/smoke-test guidance. It is distinct from the optional Python wheel and does not contain all repository files.
+The current version generates `dist/uxevra-1.0.0rc3-skill.zip`, with an enclosing `uxevra/` directory. The archive contains the Markdown skill, core, references, modules, templates, adapters and installation/smoke-test guidance. It is distinct from the optional Python wheel and does not contain all repository files.
 
 ## Optional Python utilities
 
@@ -274,13 +278,13 @@ result = score_audit([
 print(result)  # {'score': 3, 'unscored': 1}
 ```
 
-The current helper sums issue severity (critical = 4, high = 3, medium = 2, low = 1) for findings with evidence. It is a **defect-priority score**, not a normalized 0–100 design-quality score, a WCAG conformance assessment or an award prediction. Comprehensive multidimensional design scoring remains an ambition requiring further evaluation and calibration.
+The current helper sums issue severity (critical = 4, high = 3, medium = 2, low = 1) for findings with evidence. It is a **defect-priority score**, not a normalized 0–100 design-quality score, a WCAG conformance assessment or an award prediction. RC3 adds a separate evaluate_quality helper for weighted dimension ratings, evidence coverage and critical gates; the rubric still requires human calibration and real design evidence.
 
 ### Optional wheel
 
 ```sh
 python scripts/build_wheel.py --output dist
-python -m pip install --no-deps dist/uxevra-1.0.0rc2-py3-none-any.whl
+python -m pip install --no-deps dist/uxevra-1.0.0rc3-py3-none-any.whl
 ```
 
 This installs the Python utilities, not the AI-host skill. No third-party runtime dependencies are declared by the Python package. Host subscriptions, model usage, external tools and optional resources may have their own requirements or costs.
@@ -373,6 +377,7 @@ uxevra/
 | 0.9.0 | Portable adapter packaging | Tagged; live host checks pending |
 | 1.0.0-rc.1 | Local integration | Validated and tagged per project record |
 | 1.0.0-rc.2 | Cross-host acceptance | Candidate committed; tag pending live host evidence |
+| 1.0.0-rc.3 | Benchmark-driven enhancement | Candidate; verification pending |
 | 1.0.0 | Stable release | Pending acceptance |
 
 See [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) and the [RC2 verification status](docs/verification/1.0.0-rc.2-pending.md). Tags and local tests validate specific milestones, not every possible creative or engineering outcome.

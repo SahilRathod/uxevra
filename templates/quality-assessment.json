@@ -1,0 +1,67 @@
+{
+  "dimensions": [
+    {
+      "id": "visual",
+      "weight": 20,
+      "rating": null,
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "ux",
+      "weight": 25,
+      "rating": null,
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "accessibility",
+      "weight": 20,
+      "rating": null,
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "functionality",
+      "weight": 25,
+      "rating": null,
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "performance",
+      "weight": 10,
+      "rating": null,
+      "status": "not_evaluated",
+      "evidence": ""
+    }
+  ],
+  "gates": [
+    {
+      "id": "critical_task",
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "accessibility",
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "security_privacy",
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "data_integrity",
+      "status": "not_evaluated",
+      "evidence": ""
+    },
+    {
+      "id": "regression",
+      "status": "not_evaluated",
+      "evidence": ""
+    }
+  ],
+  "findings": []
+}

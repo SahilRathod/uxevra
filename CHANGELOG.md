@@ -24,6 +24,15 @@ All notable changes are recorded here.
 - Added deterministic host adapter manifests that reject unknown hosts.
 - Added installation guidance and a cross-host smoke-test/benchmark checklist.
 
+## 1.0.0-rc.3 — Intelligence enhancement candidate
+
+- Added a twelve-pillar acceptance map and specialist agency operating model.
+- Expanded research, visual craft, UX, motion, engineering and audit playbooks.
+- Added weighted quality assessment with evidence coverage, mandatory gates and critical finding blockers.
+- Added WCAG opaque color contrast math, task and motion evidence validators, and regression fixtures.
+- Strengthened authorization for unknown actions and host guidance.
+- RC3 remains untagged pending actual local and cross-host verification.
+
 ## 0.8.0 — Quality scoring and auditing
 
 - Added evidence-weighted deterministic audit prioritization.

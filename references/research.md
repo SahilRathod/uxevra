@@ -1,3 +1,6 @@
-# Research Module
-
-Frame the question, identify what would count as evidence, and distinguish direct observation from inference. Prefer primary sources, supplied artifacts, and real user/task context. Report source quality, recency when relevant, contradictions, and evidence gaps. Never present market scanning as user research or claim a source was accessed when it was not.
+# Research intelligence
+Define research questions tied to decisions, audience, context, constraints and evidence needed. Identify gaps before searching. Prefer primary standards, official product documentation and actual observations for technical claims; compare independent sources for material decisions. Record source URL/title, access date, evidence excerpt or locator, source type, applicability, uncertainty and conflicting observations. Do not invent sources; distinguish claim, observation and inference.
+## Synthesis
+Cluster findings by user need or decision. For every insight write: evidence IDs → interpretation → design implication → validation method. Rate source relevance, recency and directness qualitatively; avoid turning an arbitrary confidence number into fact. Compare competitors by task flow, information architecture, visual language, accessibility and tradeoffs, not a popularity list. Reverse-engineer observable interaction and composition, not proprietary internals or copied assets. Record negative evidence and counterexamples. For unavailable research, label assumptions and formulate a test instead.
+## Learning loop
+Carry forward verified principles, rejected hypotheses and project-specific lessons with source and scope. Separate generalizable findings from preference. Do not automatically retain sensitive material, or imply model retraining. Human interviews, observed task tests and simulated personas are different evidence classes. Report research limitations before selecting a direction.
