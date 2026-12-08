@@ -192,8 +192,22 @@ def score_audit(findings: Iterable[Dict[str, str]]) -> Dict[str, int]:
     return {"score": score, "unscored": unscored}
 
 
+def adapter_manifest(host: str) -> Dict[str, Any]:
+    """Describe a portable adapter without assuming a host installation path."""
+    normalized = host.strip().lower()
+    if normalized not in {"antigravity", "chatgpt", "claude", "codex", "universal"}:
+        return {"status": "unsupported"}
+    return {
+        "status": "available",
+        "adapter": f"adapters/{normalized}/README.md",
+        "entrypoint": "SKILL.md",
+        "smoke_test_required": True,
+    }
+
+
 __all__ = [
     "authorize_action",
+    "adapter_manifest",
     "build_ux_review",
     "build_motion_spec",
     "detect_capabilities",

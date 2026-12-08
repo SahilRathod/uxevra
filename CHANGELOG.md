@@ -2,6 +2,11 @@
 
 All notable changes are recorded here.
 
+## 0.9.0 — Portable platform adapters
+
+- Added deterministic host adapter manifests that reject unknown hosts.
+- Added installation guidance and a cross-host smoke-test/benchmark checklist.
+
 ## 0.8.0 — Quality scoring and auditing
 
 - Added evidence-weighted deterministic audit prioritization.
