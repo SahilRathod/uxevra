@@ -3,6 +3,7 @@ import subprocess
 import sys
 import unittest
 import zipfile
+import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,9 @@ class ReleaseGateTests(unittest.TestCase):
 
 class PortableBundleTests(unittest.TestCase):
     def test_offline_builder_creates_portable_skill_bundle(self):
-        output = ROOT / "work" / "bundles"
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        output = Path(temp.name)
         subprocess.run(
             [sys.executable, "scripts/build_bundle.py", "--output", str(output)],
             cwd=ROOT,
@@ -46,5 +49,9 @@ class PortableBundleTests(unittest.TestCase):
         self.assertTrue(bundle.is_file())
         with zipfile.ZipFile(bundle) as archive:
             self.assertIn("uxevra/SKILL.md", archive.namelist())
+            self.assertIn("uxevra/uxevra/verification.py", archive.namelist())
+            self.assertIn("uxevra/scripts/verify_release.py", archive.namelist())
+            self.assertIn("uxevra/tests/test_rc4.py", archive.namelist())
+            self.assertIn("uxevra/SOURCE-MANIFEST.json", archive.namelist())
             self.assertIn("uxevra/docs/SMOKE-TESTS.md", archive.namelist())
             self.assertIn("uxevra/adapters/claude/README.md", archive.namelist())

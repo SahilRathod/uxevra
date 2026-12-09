@@ -1,140 +1,97 @@
-"""Run UXEVRA's dependency-free local release checks and emit a JSON report."""
-
-from __future__ import annotations
-
+"""Run local verification in a scratch copy; never write into installed source."""
+from pathlib import Path
 import argparse
-import compileall
+import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
-from pathlib import Path
+import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.dont_write_bytecode = True
 
 
-def _command_result(command: list[str], cwd: Path = ROOT) -> dict[str, object]:
-    completed = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
-    return {
-        "command": command,
-        "returncode": completed.returncode,
-        "stdout": completed.stdout[-4000:],
-        "stderr": completed.stderr[-4000:],
-        "passed": completed.returncode == 0,
-    }
+def outside_source(path):
+    path = Path(path).resolve()
+    if path == ROOT or ROOT in path.parents:
+        raise ValueError("verification output must be outside the skill root")
+    return path
 
 
-def _normalise_release(version: str) -> str:
-    if version.endswith("rc1"):
-        return version[:-3] + "-rc.1"
-    if version.endswith("rc2"):
-        return version[:-3] + "-rc.2"
-    if version.endswith("rc3"):
-        return version[:-3] + "-rc.3"
-    return version
+def run(command, cwd):
+    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True,
+                            env={**os.environ, "PYTHONDONTWRITEBYTECODE":"1"})
+    return {"passed": result.returncode == 0, "returncode":result.returncode,
+            "command":command,"stdout":result.stdout[-16000:],"stderr":result.stderr[-16000:]}
 
 
-def verify(output: Path) -> dict[str, object]:
+def snapshot(root):
+    return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in root.rglob("*") if p.is_file() and not p.is_symlink() and ".git" not in p.relative_to(root).parts}
+
+
+def verify(output):
+    output = outside_source(output)
     output.mkdir(parents=True, exist_ok=True)
-    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    checks: dict[str, object] = {}
-
-    checks["unit_tests"] = _command_result([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"])
-    checks["bytecode"] = {"passed": compileall.compile_dir(str(ROOT / "uxevra"), quiet=1)}
-
-    shell = shutil.which("pwsh") or shutil.which("powershell")
-    if shell:
-        checks["structural_validation"] = _command_result(
-            [shell, "-NoProfile", "-File", str(ROOT / "tests" / "validate.ps1")]
-        )
-    else:
-        checks["structural_validation"] = {
-            "passed": False,
-            "skipped": True,
-            "reason": "PowerShell was not available",
-        }
-
-    wheel_dir = output / "dist"
-    bundle_dir = output / "bundles"
-    checks["wheel_build"] = _command_result(
-        [sys.executable, "scripts/build_wheel.py", "--output", str(wheel_dir)]
-    )
-    checks["bundle_build"] = _command_result(
-        [sys.executable, "scripts/build_bundle.py", "--output", str(bundle_dir)]
-    )
-
-    wheel = wheel_dir / f"uxevra-{version}-py3-none-any.whl"
-    bundle = bundle_dir / f"uxevra-{version}-skill.zip"
-    clean_install = output / "clean-install"
-    if clean_install.exists():
-        shutil.rmtree(clean_install)
-    clean_install.mkdir(parents=True, exist_ok=True)
-    if wheel.is_file():
-        with zipfile.ZipFile(wheel) as archive:
-            archive.extractall(clean_install)
-        checks["wheel_import"] = _command_result(
-            [
-                sys.executable,
-                "-c",
-                "import sys; sys.path.insert(0, sys.argv[1]); import uxevra; print(uxevra.__name__)",
-                str(clean_install),
-            ]
-        )
-    else:
-        checks["wheel_import"] = {"passed": False, "reason": "wheel was not built"}
-    checks["wheel_archive"] = {
-        "passed": wheel.is_file()
-        and "uxevra/__init__.py" in zipfile.ZipFile(wheel).namelist(),
-        "path": str(wheel),
-    }
-    checks["bundle_archive"] = {
-        "passed": bundle.is_file()
-        and "uxevra/SKILL.md" in zipfile.ZipFile(bundle).namelist()
-        and "uxevra/docs/SMOKE-TESTS.md" in zipfile.ZipFile(bundle).namelist()
-        if bundle.is_file()
-        else False,
-        "path": str(bundle),
-    }
-
-    local_evidence = {
-        "structural": bool(checks["structural_validation"].get("passed")),
-        "utilities": bool(checks["unit_tests"].get("passed")),
-        "fixtures": bool(checks["bundle_archive"].get("passed")),
-        "packaging": bool(checks["wheel_archive"].get("passed")),
-    }
-    from uxevra import evaluate_release
-
-    checks["release_gate"] = evaluate_release(
-        _normalise_release(version), local_evidence, platform_installation_verified=False
-    )
-    checks["release_gate"]["local_evidence"] = local_evidence
-    checks["release_gate"]["platform_evidence_pending"] = True
-
-    report = {
-        "version": version,
-        "repository": "private; no publication performed",
-        "checks": checks,
-        "all_local_checks_passed": all(
-            bool(item.get("passed"))
-            for name, item in checks.items()
-            if name != "release_gate" and "passed" in item
-        ),
-        "stable_release": False,
-        "note": "rc.2, rc.3 and stable require retained live Claude and Antigravity evidence.",
-    }
-    return report
+    before = snapshot(ROOT)
+    version = (ROOT/"VERSION").read_text().strip()
+    checks = {}
+    with tempfile.TemporaryDirectory(prefix="uxevra-verification-") as td:
+        scratch = Path(td)/"source"
+        shutil.copytree(ROOT, scratch, ignore=shutil.ignore_patterns(".git","__pycache__","*.pyc","work","dist",".venv","node_modules"), symlinks=True)
+        py = [sys.executable, "-B"]
+        checks["unit_tests"] = run(py+["-m","unittest","discover","-s","tests","-v"], scratch)
+        checks["compile"] = run(py+["-c","from pathlib import Path; [compile(p.read_bytes(), str(p), 'exec') for root in ('uxevra','scripts','tests') for p in Path(root).rglob('*.py')]"], scratch)
+        required = ("SKILL.md","README.md","SRS.md","core/agency.md","core/intelligence-pillars.md","uxevra/verification.py","uxevra/colors.py","tests/test_rc4.py")
+        checks["structural"] = {"passed": all((scratch/p).is_file() for p in required), "missing":[p for p in required if not (scratch/p).is_file()]}
+        shell = shutil.which("pwsh") or shutil.which("powershell")
+        if shell:
+            checks["powershell"] = run([shell,"-NoProfile","-File",str(scratch/"tests/validate.ps1")], scratch)
+        else:
+            checks["powershell"] = {"skipped":True,"reason":"PowerShell unavailable; Python structure check and unit tests ran separately."}
+        checks["wheel_build"] = run(py+["scripts/build_wheel.py","--output",str(output/"dist")], scratch)
+        # Build from the original read-only tree to capture actual repository identity.
+        checks["bundle_build"] = run(py+["scripts/build_bundle.py","--output",str(output/"bundles")], ROOT)
+        wheel = output/"dist"/f"uxevra-{version}-py3-none-any.whl"
+        bundle = output/"bundles"/f"uxevra-{version}-skill.zip"
+        if wheel.is_file():
+            clean = Path(td)/"wheel"
+            with zipfile.ZipFile(wheel) as archive:
+                names = set(archive.namelist())
+                checks["wheel_contents"] = {"passed":{"uxevra/__init__.py","uxevra/verification.py","uxevra/colors.py","uxevra/routing.py"} <= names}
+                archive.extractall(clean)
+            checks["wheel_import"] = run(py+["-I","-c","import sys; sys.path.insert(0,sys.argv[1]); from uxevra import evaluate_quality, contrast_ratio; assert contrast_ratio('#000','#fff') == 21",str(clean)], Path(td))
+        else:
+            checks["wheel_import"] = {"passed":False,"reason":"wheel missing"}
+        if bundle.is_file():
+            with zipfile.ZipFile(bundle) as archive:
+                names = set(archive.namelist())
+                needed = {"uxevra/SKILL.md","uxevra/uxevra/verification.py","uxevra/scripts/verify_release.py","uxevra/tests/test_rc4.py","uxevra/SOURCE-MANIFEST.json"}
+                manifest = json.loads(archive.read("uxevra/SOURCE-MANIFEST.json")) if "uxevra/SOURCE-MANIFEST.json" in names else {}
+                hashes = manifest.get("sha256",{})
+                listed = {"uxevra/"+p for p in hashes}
+                checks["bundle_contents"] = {"passed":bool(needed <= names and listed == names-{"uxevra/SOURCE-MANIFEST.json"} and all(hashlib.sha256(archive.read("uxevra/"+p)).hexdigest()==h for p,h in hashes.items()))}
+        else:
+            checks["bundle_contents"] = {"passed":False,"reason":"bundle missing"}
+    checks["source_unchanged"] = {"passed":before == snapshot(ROOT)}
+    local = all(v.get("passed") is True for v in checks.values() if not v.get("skipped"))
+    return {"version":version,"checks":checks,"all_local_checks_passed":local,"stable_release":False,
+            "release_gate":{"approved":False,"blockers":["live RC4 Claude and Antigravity acceptance evidence required"]},
+            "note":"Local checks cannot validate live hosts or human usability."}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "work" / "verification")
-    parser.add_argument("--json", type=Path, help="also write the report to this path")
+    parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--json", type=Path)
     args = parser.parse_args()
-    report = verify(args.output)
-    if args.json:
-        args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report, indent=2))
+    out = outside_source(args.output) if args.output is not None else Path(tempfile.mkdtemp(prefix="uxevra-results-"))
+    report_path = outside_source(args.json) if args.json else out/"release-report.json"
+    report = verify(out)
+    report_path.parent.mkdir(parents=True,exist_ok=True)
+    report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(report,indent=2))
     raise SystemExit(0 if report["all_local_checks_passed"] else 1)

@@ -22,18 +22,18 @@ class RC3Tests(unittest.TestCase):
             {"id": "visual", "weight": 40, "rating": 4, "status": "observed", "evidence": "snapshot"},
             {"id": "performance", "weight": 60, "rating": 4, "status": "estimated", "evidence": "guess"}
         ], self.gates())
-        self.assertEqual(result["assessed_score"], 100)
-        self.assertEqual(result["coverage"], 40)
+        self.assertIsNone(result["assessed_score"])
+        self.assertEqual(result["coverage"], 0)
         self.assertFalse(result["gates_eligible"])
 
     def test_weighted_assessment_and_critical_gate(self):
         dimensions = [{"id": "ux", "weight": 3, "rating": 3, "status": "verified", "evidence": "task"},
                       {"id": "visual", "weight": 1, "rating": 1, "status": "observed", "evidence": "screen"}]
         result = evaluate_quality(dimensions, self.gates(), [{"id": "focus", "severity": "critical", "status": "fixed"}])
-        self.assertEqual(result["assessed_score"], 62.5)
+        self.assertIsNone(result["assessed_score"])
         self.assertFalse(result["gates_eligible"])
         self.assertFalse(evaluate_quality(dimensions, [])["gates_eligible"])
-        self.assertTrue(evaluate_quality(dimensions, self.gates())["gates_eligible"])
+        self.assertFalse(evaluate_quality(dimensions, self.gates())["gates_eligible"])
 
     def test_no_evidence_is_unknown(self):
         result = evaluate_quality([{"id": "ux", "weight": 1, "rating": None, "status": "not_evaluated"}], [])

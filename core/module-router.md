@@ -17,3 +17,5 @@ Load modules progressively after capability detection and decision classificatio
 | Governance conflict or risk | `references/guard.md` | Safeguard and escalation |
 
 Do not load a module simply because it exists. For a multi-module request, sequence upstream decisions first: research/strategy, then experience/creative/interface, then motion/engineering, then audit/evolution.
+
+RC4 routing is multi-intent. Identify every material intent and sequence research/knowledge, creative/experience, engineering/motion, quality and handoff. A pricing-page build requires engineering even if no framework is named. Keyword matches in the helper are suggestions, not a replacement for actual request analysis. Load only the specialist references for these intents.

@@ -26,6 +26,4 @@ Codex adapter is additive to the current workspace/tool permissions.
 No adapter authorizes web access, external writes, or persistence merely from
 its name. Use `docs/SMOKE-TESTS.md` to record actual results.
 
-For local validation before a host test, run `python scripts/verify_release.py`.
-It builds the offline wheel and skill bundle, checks that the wheel imports from
-a clean extraction, and leaves rc.2/stable host gates pending.
+For local validation before a host test, run `python -B scripts/verify_release.py`. Outputs default to an external temporary directory; use `--output` and `--json` only outside the installed skill. The verifier uses a scratch copy, and checks source integrity. Use `python -B -m unittest discover -s tests -v` in a scratch copy for standalone tests. The bundle now includes Python utilities, scripts, tests, examples and a SHA-256 source manifest. Git commit identity is included when built from a recognizable Git checkout; otherwise it is unknown. No live-host acceptance is implied.

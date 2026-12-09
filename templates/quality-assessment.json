@@ -1,66 +1,78 @@
 {
+  "evidence_root": "PROJECT_EVIDENCE_DIRECTORY",
   "dimensions": [
     {
       "id": "visual",
       "weight": 20,
       "rating": null,
       "status": "not_evaluated",
-      "evidence": ""
+      "assessor": "unknown",
+      "evidence": null
     },
     {
       "id": "ux",
       "weight": 25,
       "rating": null,
       "status": "not_evaluated",
-      "evidence": ""
+      "assessor": "unknown",
+      "evidence": null
     },
     {
       "id": "accessibility",
       "weight": 20,
       "rating": null,
       "status": "not_evaluated",
-      "evidence": ""
+      "assessor": "unknown",
+      "evidence": null
     },
     {
       "id": "functionality",
       "weight": 25,
       "rating": null,
       "status": "not_evaluated",
-      "evidence": ""
+      "assessor": "unknown",
+      "evidence": null
     },
     {
       "id": "performance",
       "weight": 10,
       "rating": null,
       "status": "not_evaluated",
-      "evidence": ""
+      "assessor": "unknown",
+      "evidence": null
     }
   ],
+  "tasks": [],
   "gates": [
     {
       "id": "critical_task",
       "status": "not_evaluated",
-      "evidence": ""
+      "task_ids": [],
+      "evidence": null
     },
     {
       "id": "accessibility",
       "status": "not_evaluated",
-      "evidence": ""
+      "task_ids": [],
+      "evidence": null
     },
     {
       "id": "security_privacy",
       "status": "not_evaluated",
-      "evidence": ""
+      "task_ids": [],
+      "evidence": null
     },
     {
       "id": "data_integrity",
       "status": "not_evaluated",
-      "evidence": ""
+      "task_ids": [],
+      "evidence": null
     },
     {
       "id": "regression",
       "status": "not_evaluated",
-      "evidence": ""
+      "task_ids": [],
+      "evidence": null
     }
   ],
   "findings": []

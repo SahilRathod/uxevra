@@ -4,11 +4,15 @@
 
 A portable UI/UX design intelligence skill for AI assistants and coding agents.
 
-`Release: 1.0.0-rc.3 candidate` · `Skill ID: uxevra` · `Core: Markdown` · `Optional utilities: Python 3.9+`
+`Release: 1.0.0-rc.4 candidate` · `Skill ID: uxevra` · `Core: Markdown` · `Optional utilities: Python 3.9+`
 
-> **Release status:** RC3 is an untagged intelligence-enhancement candidate based on the submitted NOVA Antigravity RC2 benchmark. RC1 remains the latest tagged integration milestone. RC3 local and live Claude/Antigravity acceptance evidence is pending. See [RC3 verification](docs/verification/1.0.0-rc.3-pending.md).
+> **Release status:** RC4 is an untagged development candidate addressing the eleven adversarial defects reproduced in the Claude/Antigravity RC3 reverification. RC1 remains the latest tagged integration milestone. RC4 test execution and fresh host acceptance remain pending. See [RC4 verification](docs/verification/1.0.0-rc.4-pending.md).
 
 [What is UXEVRA?](#what-is-uxevra) · [Intelligence architecture](#intelligence-architecture) · [Quick start](#quick-start) · [Utilities](#optional-python-utilities) · [Testing](#testing-and-release-validation) · [Roadmap](#development-roadmap)
+
+## What's new in RC4
+
+RC4 adds structured SHA-256 pinned evidence, task-linked quality gates, self-assessor reporting and caps, conservative multi-intent routing, CSS color parsing and alpha compositing, stricter motion-plan checks, self-contained bundles and scratch-copy verification. See [evidence contract](docs/EVIDENCE.md). These are record validation safeguards, not proof of authentic test execution. The new evidence API requires migration from RC3 free-text records.
 
 ## What's new in RC3
 
@@ -159,7 +163,7 @@ git clone https://github.com/SahilRathod/uxevra.git
 cd uxevra
 ```
 
-For a reproducible RC3 candidate evaluation, record the exact commit you test using:
+For a reproducible RC4 candidate evaluation, record the exact commit you test using:
 
 ```sh
 git rev-parse HEAD
@@ -209,7 +213,7 @@ Python is not required to read or apply the Markdown core. To generate the skill
 python scripts/build_bundle.py --output dist
 ```
 
-The current version generates `dist/uxevra-1.0.0rc3-skill.zip`, with an enclosing `uxevra/` directory. The archive contains the Markdown skill, core, references, modules, templates, adapters and installation/smoke-test guidance. It is distinct from the optional Python wheel and does not contain all repository files.
+The current version generates `dist/uxevra-1.0.0rc4-skill.zip`, with an enclosing `uxevra/` directory. The archive contains the Markdown skill, core, references, modules, templates, adapters and installation/smoke-test guidance. It is distinct from the optional Python wheel and does not contain all repository files.
 
 ## Optional Python utilities
 
@@ -284,7 +288,7 @@ The current helper sums issue severity (critical = 4, high = 3, medium = 2, low 
 
 ```sh
 python scripts/build_wheel.py --output dist
-python -m pip install --no-deps dist/uxevra-1.0.0rc3-py3-none-any.whl
+python -m pip install --no-deps dist/uxevra-1.0.0rc4-py3-none-any.whl
 ```
 
 This installs the Python utilities, not the AI-host skill. No third-party runtime dependencies are declared by the Python package. Host subscriptions, model usage, external tools and optional resources may have their own requirements or costs.
@@ -312,12 +316,11 @@ Use the [quality audit template](templates/quality-audit.md), [audit scorecard](
 From the repository root:
 
 ```sh
-python -m unittest discover -s tests -v
-python -m compileall -q uxevra scripts
-python scripts/verify_release.py
+python -B -m unittest discover -s tests -v
+python -B scripts/verify_release.py
 ```
 
-The release verifier runs unit tests, compilation, PowerShell structural validation when available, offline wheel/bundle generation, archive inspection and a clean wheel import. PowerShell is needed for its structural check; when absent that check is recorded as skipped rather than passed. The verifier's default working directory is `work/verification/`. It never simulates or proves a live AI-host installation.
+The release verifier runs unit tests, compilation, PowerShell structural validation when available, offline wheel/bundle generation, archive inspection and a clean wheel import. The verifier includes a portable Python structure check; the separate PowerShell check is marked skipped if unavailable. The verifier uses an external temporary directory by default. It never simulates or proves a live AI-host installation.
 
 ### Real-world host acceptance
 
@@ -378,6 +381,7 @@ uxevra/
 | 1.0.0-rc.1 | Local integration | Validated and tagged per project record |
 | 1.0.0-rc.2 | Cross-host acceptance | Candidate committed; tag pending live host evidence |
 | 1.0.0-rc.3 | Benchmark-driven enhancement | Candidate; verification pending |
+| 1.0.0-rc.4 | Evidence integrity and verification | Candidate; checks pending |
 | 1.0.0 | Stable release | Pending acceptance |
 
 See [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) and the [RC2 verification status](docs/verification/1.0.0-rc.2-pending.md). Tags and local tests validate specific milestones, not every possible creative or engineering outcome.

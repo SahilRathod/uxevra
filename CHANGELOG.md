@@ -24,6 +24,13 @@ All notable changes are recorded here.
 - Added deterministic host adapter manifests that reject unknown hosts.
 - Added installation guidance and a cross-host smoke-test/benchmark checklist.
 
+## 1.0.0-rc.4 — Evidence and verification candidate
+
+- Replaced free-text evidence with contained JSON records and SHA-256 locators, task-linked gates and assessor breakdown.
+- Added multi-intent routing, CSS literal color/alpha parsing and non-placeholder motion validation.
+- Bundled Python helpers, tests, scripts and manifest; local verifier uses scratch copies and external output.
+- Added regression cases for RC3 adversarial failures. Fresh execution and cross-host evidence pending.
+
 ## 1.0.0-rc.3 — Intelligence enhancement candidate
 
 - Added a twelve-pillar acceptance map and specialist agency operating model.

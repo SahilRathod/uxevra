@@ -24,7 +24,7 @@ def build(output: Path) -> Path:
     output.mkdir(parents=True, exist_ok=True)
     wheel = output / f"{NAME}-{VERSION}-py3-none-any.whl"
     files = {
-        f"{NAME}/__init__.py": (ROOT / NAME / "__init__.py").read_bytes(),
+        **{f"{NAME}/{p.name}": p.read_bytes() for p in sorted((ROOT / NAME).glob("*.py"))},
         f"{DIST_INFO}/METADATA": (
             "Metadata-Version: 2.1\n"
             f"Name: {NAME}\n"

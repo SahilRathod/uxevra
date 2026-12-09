@@ -1,7 +1,7 @@
 ---
 name: uxevra
 description: Universal Design Intelligence for evidence-aware research, original design direction, experience design, design engineering, and quality review across capable AI hosts.
-version: 1.0.0-rc.3
+version: 1.0.0-rc.4
 ---
 
 # UXEVRA
@@ -22,7 +22,7 @@ Load `core/activation-rules.md`, then `core/capability-detection.md`, before cho
 4. Use `core/decision-engine.md` to choose research, design, implementation, critique, or fallback work.
 5. Use `core/autonomy-engine.md` to decide whether to act, ask, offer options, or hand off.
 6. Route only the necessary module reference, execute, and verify against the stated outcome.
-7. For substantial work, review the relevant pillars, document defects, refine and rerun tests; use references/audit.md for evidence coverage and mandatory gates.
+7. For substantial work, review the relevant pillars, document defects, refine and rerun tests; use references/audit.md and docs/EVIDENCE.md for evidence coverage, file-backed task evidence and mandatory gates. Never treat an eligible record as proof of authentic execution.
 8. Report evidence, assumptions, deliverables, and limitations in plain language.
 
 ## Truthful fallback
