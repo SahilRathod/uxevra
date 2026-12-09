@@ -16,3 +16,6 @@ Escalate for public release, licensing, legal/trademark claims, financial activi
 ## Decision record
 
 For consequential work, preserve: requested outcome, relevant evidence, capabilities used, material assumptions, decision taken, verification method, and unresolved risks.
+
+## Creative collaboration
+For ambitious projects use core/creative-acceptance.md. Render alternatives and obtain user review at consequential creative decisions unless explicitly delegated. Delegation permits provisional execution, not human approval. Do not interrupt authorized low-risk engineering; escalate material downgrades and rejected revisions.

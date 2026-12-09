@@ -1,0 +1,20 @@
+{
+  "brief_revision": "",
+  "features": [
+    {
+      "id": "hero-motion",
+      "source_url": "",
+      "observation_mode": "not_observed",
+      "viewport": "",
+      "state": "",
+      "evidence_path": "",
+      "observed_properties": [],
+      "inferences": [],
+      "intended_outcome": "",
+      "original_implementation": "",
+      "prototype_evidence": [],
+      "acceptance_criterion": "",
+      "status": "pending"
+    }
+  ]
+}

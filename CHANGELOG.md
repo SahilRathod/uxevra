@@ -24,6 +24,12 @@ All notable changes are recorded here.
 - Added deterministic host adapter manifests that reject unknown hosts.
 - Added installation guidance and a cross-host smoke-test/benchmark checklist.
 
+## 1.0.0-rc.5 — Reference-to-Reality candidate
+
+- Mandatory visual prototype and collaboration gates for ambitious projects.
+- Added professional asset, reference engineering, cinematic motion and actual rendered visual critic playbooks and templates.
+- User rejection blocks acceptance. Runtime and host verification pending.
+
 ## 1.0.0-rc.4 — Evidence and verification candidate
 
 - Replaced free-text evidence with contained JSON records and SHA-256 locators, task-linked gates and assessor breakdown.

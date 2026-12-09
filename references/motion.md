@@ -10,3 +10,5 @@ Prefer transform/opacity where practical; measure real frame timing and layout w
 Document hypothesis, alternatives, prototype, acceptance criteria, risk, fallback and observed metrics. If browser access fails, report performance as not tested; static CSS or DOM tests can verify fallback but cannot prove frame smoothness.
 
 For measured animation experiments load craft/motion-measurement.md. Pin motion preferences explicitly, compare baseline and active motion, record refresh/device limits and distinguish lab proxy from field metrics.
+
+For cinematic work use craft/cinematic-engineering.md. Demonstrate an actual continuous narrative transition and meaningful visitor-controlled interaction. Review actual motion rather than claiming sophistication from code.

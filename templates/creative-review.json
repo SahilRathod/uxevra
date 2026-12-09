@@ -1,0 +1,30 @@
+{
+  "revision": "prototype-v1",
+  "collaboration": "required",
+  "artifacts": [],
+  "criteria": {
+    "typography": {
+      "status": "pending"
+    },
+    "navigation": {
+      "status": "pending"
+    },
+    "hero": {
+      "status": "pending"
+    },
+    "asset_quality": {
+      "status": "pending"
+    },
+    "motion": {
+      "status": "pending"
+    },
+    "interaction": {
+      "status": "pending"
+    },
+    "responsive": {
+      "status": "pending"
+    }
+  },
+  "decisions": [],
+  "feedback": []
+}

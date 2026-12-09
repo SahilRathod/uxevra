@@ -14,3 +14,5 @@ Concept comparison, selected rationale, typography scale, color roles, grid and 
 
 ## Progressive craft library
 For high-ambition visual work, load only the applicable deep references: craft/typography.md, craft/color.md, craft/composition.md and craft/domain-patterns.md. Use their worked examples as starting experiments, not design presets.
+
+For ambitious work use core/creative-acceptance.md, craft/reference-engineering.md, craft/professional-assets.md and craft/visual-critic.md. Render typography/header/hero alternatives at actual scale and seek required creative decisions before full rollout.

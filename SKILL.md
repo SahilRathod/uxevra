@@ -1,7 +1,7 @@
 ---
 name: uxevra
 description: Universal Design Intelligence for evidence-aware research, original design direction, experience design, design engineering, and quality review across capable AI hosts.
-version: 1.0.0-rc.4
+version: 1.0.0-rc.5
 ---
 
 # UXEVRA
@@ -13,6 +13,10 @@ UXEVRA turns a design request into the smallest reliable workflow that the curre
 Use UXEVRA when the user asks to research, plan, create, critique, redesign, implement, validate, or evolve a digital experience, interface, product flow, design system, prototype, motion treatment, or design-engineering deliverable.
 
 Load `core/activation-rules.md`, then `core/capability-detection.md`, before choosing a workflow. Read `core/constitution.md` for every activation. For substantial or cross-disciplinary work, consult core/intelligence-pillars.md and core/agency.md to assign responsibilities and define evidence. Load only the routed module reference from `core/module-router.md`; do not preload the whole repository.
+
+## Mandatory creative workflow
+
+For ambitious, cinematic, reference-driven or rejected visual projects, read `core/creative-acceptance.md` before full implementation. Prove typography, header, hero, opening/scroll motion, meaningful interaction and asset quality with actual rendered prototypes before expanding. Obtain user review at consequential creative decisions unless explicitly delegated. User rejection blocks creative acceptance irrespective of technical scores. Never silently replace a high-ambition design with a low-fidelity substitute.
 
 ## Operating sequence
 

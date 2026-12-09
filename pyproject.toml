@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uxevra"
-version = "1.0.0rc4"
+version = "1.0.0rc5"
 description = "Portable, evidence-gated design intelligence skill core"
 requires-python = ">=3.9"
 dependencies = []

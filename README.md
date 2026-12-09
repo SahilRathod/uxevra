@@ -4,11 +4,15 @@
 
 A portable UI/UX design intelligence skill for AI assistants and coding agents.
 
-`Release: 1.0.0-rc.4 candidate` · `Skill ID: uxevra` · `Core: Markdown` · `Optional utilities: Python 3.9+`
+`Release: 1.0.0-rc.5 candidate` · `Skill ID: uxevra` · `Core: Markdown` · `Optional utilities: Python 3.9+`
 
-> **Release status:** RC4 is an untagged development candidate addressing the eleven adversarial defects reproduced in the Claude/Antigravity RC3 reverification. RC1 remains the latest tagged integration milestone. RC4 test execution and fresh host acceptance remain pending. See [RC4 verification](docs/verification/1.0.0-rc.4-pending.md).
+> **Release status:** RC5 is an untagged Reference-to-Reality development candidate responding to the user's rejection of FORM/09. Runtime and host validation remain pending; RC1 remains the latest tagged integration milestone.
 
 [What is UXEVRA?](#what-is-uxevra) · [Intelligence architecture](#intelligence-architecture) · [Quick start](#quick-start) · [Utilities](#optional-python-utilities) · [Testing](#testing-and-release-validation) · [Roadmap](#development-roadmap)
+
+## What's new in RC5
+
+A mandatory [reference-to-reality creative workflow](core/creative-acceptance.md) for ambitious projects requires rendered typography, header and hero alternatives, professional asset readiness, a functioning motion/interaction vertical slice and actual user review before full rollout. A rejection cannot be overridden by technical scores. New specialist references cover reference engineering, professional assets, cinematic implementation and rendered visual criticism. [RC5 verification](docs/verification/1.0.0-rc.5-pending.md) tracks limitations.
 
 ## What's new in RC4
 
@@ -213,7 +217,7 @@ Python is not required to read or apply the Markdown core. To generate the skill
 python scripts/build_bundle.py --output dist
 ```
 
-The current version generates `dist/uxevra-1.0.0rc4-skill.zip`, with an enclosing `uxevra/` directory. The archive contains the Markdown skill, core, references, modules, templates, adapters and installation/smoke-test guidance. It is distinct from the optional Python wheel and does not contain all repository files.
+The current version generates `dist/uxevra-1.0.0rc5-skill.zip`, with an enclosing `uxevra/` directory. The archive contains the Markdown skill, core, references, modules, templates, adapters and installation/smoke-test guidance. It is distinct from the optional Python wheel and does not contain all repository files.
 
 ## Optional Python utilities
 
@@ -288,7 +292,7 @@ The current helper sums issue severity (critical = 4, high = 3, medium = 2, low 
 
 ```sh
 python scripts/build_wheel.py --output dist
-python -m pip install --no-deps dist/uxevra-1.0.0rc4-py3-none-any.whl
+python -m pip install --no-deps dist/uxevra-1.0.0rc5-py3-none-any.whl
 ```
 
 This installs the Python utilities, not the AI-host skill. No third-party runtime dependencies are declared by the Python package. Host subscriptions, model usage, external tools and optional resources may have their own requirements or costs.

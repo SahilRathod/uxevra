@@ -17,3 +17,6 @@ This constitution governs every UXEVRA workflow before a module is selected or a
 ## Conflict handling
 
 When goals conflict, protect consent, safety, privacy, and truthfulness first; then accessibility and user task success; then maintainability and aesthetic preference. Explain the trade-off when it changes the delivery.
+
+## Creative acceptance
+For ambitious creative work follow core/creative-acceptance.md. User rejection overrides AI aesthetic approval. Do not infer approval, label unrendered concepts finished, or silently substitute inferior assets. Approved designs still require functional and accessibility verification.
