@@ -12,7 +12,7 @@ A portable UI/UX design intelligence skill for AI assistants and coding agents.
 
 ## What's new in RC4
 
-RC4 adds structured SHA-256 pinned evidence, task-linked quality gates, self-assessor reporting and caps, conservative multi-intent routing, CSS color parsing and alpha compositing, stricter motion-plan checks, self-contained bundles and scratch-copy verification. See [evidence contract](docs/EVIDENCE.md). These are record validation safeguards, not proof of authentic test execution. The new evidence API requires migration from RC3 free-text records.
+RC4 adds structured SHA-256 pinned evidence, task-linked quality gates, self-assessor reporting and caps, conservative multi-intent routing, CSS color parsing and alpha compositing, stricter motion-plan checks, self-contained bundles and scratch-copy verification. See [evidence contract](docs/EVIDENCE.md). Progressive craft references cover [typography](references/craft/typography.md), [color](references/craft/color.md), [composition](references/craft/composition.md), [domain patterns](references/craft/domain-patterns.md), [human research](references/craft/human-research.md), [parallel agency coordination](references/craft/parallel-agency.md), and [motion measurement](references/craft/motion-measurement.md). The [browser verification toolkit](references/craft/browser-testing.md) describes an optional local, read-only Playwright baseline using already installed tools. These are record validation safeguards, not proof of authentic test execution. The new evidence API requires migration from RC3 free-text records.
 
 ## What's new in RC3
 

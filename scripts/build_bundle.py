@@ -11,7 +11,7 @@ VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 INCLUDE = ("SKILL.md", "README.md", "VERSION", "SRS.md", "ROADMAP.md", "CHANGELOG.md",
            "pyproject.toml", "core", "modules", "references", "templates", "adapters",
            "uxevra", "scripts", "tests", "examples", "docs/INSTALL.md", "docs/SMOKE-TESTS.md",
-           "docs/verification")
+           "docs/verification", "docs/EVIDENCE.md")
 
 
 def source_files():

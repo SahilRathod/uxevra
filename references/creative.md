@@ -11,3 +11,6 @@ Select type by character and readability: check x-height, numerals, weights, lin
 Check whether a screen could belong to any unrelated brand. Replace decorative gradients, undifferentiated cards, indiscriminate rounded corners, gratuitous glass and repeated stock compositions with an explicit product-specific rationale. Do not ban useful familiar patterns. Use visual assets only with clear purpose, provenance, accessible alternatives and responsive crops. Review representative screens at actual size, including long labels and real data.
 ## Deliver
 Concept comparison, selected rationale, typography scale, color roles, grid and spacing, asset brief, key states, motion personality and falsifiable visual-review criteria. Judge visual quality through actual rendered artifacts; an attractive reference or a CSS inspection alone is not proof.
+
+## Progressive craft library
+For high-ambition visual work, load only the applicable deep references: craft/typography.md, craft/color.md, craft/composition.md and craft/domain-patterns.md. Use their worked examples as starting experiments, not design presets.

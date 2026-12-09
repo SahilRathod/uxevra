@@ -8,3 +8,5 @@ For each effect specify trigger, start/end states, affected properties, duration
 Prefer transform/opacity where practical; measure real frame timing and layout work rather than assuming GPU acceleration. Use a project-specific budget (e.g. 16.7ms per frame at 60Hz is a target, not evidence). Inspect long tasks, dropped frames, input delay and reduced-motion behavior on representative devices. Pause offscreen loops; avoid unnecessary preloading. Support prefers-reduced-motion and app preference, eliminate parallax and nonessential movement when requested, preserve text/status and functional controls.
 ## Experiment protocol
 Document hypothesis, alternatives, prototype, acceptance criteria, risk, fallback and observed metrics. If browser access fails, report performance as not tested; static CSS or DOM tests can verify fallback but cannot prove frame smoothness.
+
+For measured animation experiments load craft/motion-measurement.md. Pin motion preferences explicitly, compare baseline and active motion, record refresh/device limits and distinguish lab proxy from field metrics.

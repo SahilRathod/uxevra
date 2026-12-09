@@ -29,6 +29,7 @@ All notable changes are recorded here.
 - Replaced free-text evidence with contained JSON records and SHA-256 locators, task-linked gates and assessor breakdown.
 - Added multi-intent routing, CSS literal color/alpha parsing and non-placeholder motion validation.
 - Bundled Python helpers, tests, scripts and manifest; local verifier uses scratch copies and external output.
+- Added progressive craft library, motion lab and human research protocols, specialist ownership rules and optional local browser baseline.
 - Added regression cases for RC3 adversarial failures. Fresh execution and cross-host evidence pending.
 
 ## 1.0.0-rc.3 — Intelligence enhancement candidate

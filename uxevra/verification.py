@@ -53,14 +53,10 @@ def _method(case):
     # classification is allowed for non-UI checks, not for browser-only cases.
     category = case.get("category", "")
     text = " ".join(str(case.get(k, "")) for k in ("id", "task")).lower()
+    if category in {"human", "assistive_technology", "physical_device"}:
+        return category
     if category == "browser" or re.search(r"focus|viewport|scroll|responsive|keyboard|rendered|overflow|dialog|animation|browser|navigation", text):
         return "browser"
-    if category == "human":
-        return "human"
-    if category == "assistive_technology":
-        return "assistive_technology"
-    if category == "physical_device":
-        return "physical_device"
     return explicit or "browser"
 
 

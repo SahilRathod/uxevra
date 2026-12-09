@@ -53,5 +53,8 @@ class PortableBundleTests(unittest.TestCase):
             self.assertIn("uxevra/scripts/verify_release.py", archive.namelist())
             self.assertIn("uxevra/tests/test_rc4.py", archive.namelist())
             self.assertIn("uxevra/SOURCE-MANIFEST.json", archive.namelist())
+            self.assertIn("uxevra/docs/EVIDENCE.md", archive.namelist())
+            self.assertIn("uxevra/references/craft/typography.md", archive.namelist())
+            self.assertIn("uxevra/scripts/browser_audit.mjs", archive.namelist())
             self.assertIn("uxevra/docs/SMOKE-TESTS.md", archive.namelist())
             self.assertIn("uxevra/adapters/claude/README.md", archive.namelist())

@@ -14,3 +14,5 @@ Use roles as responsibilities, not claims of independent agents. A director owns
 | Steward | decisions, permissions, handoff and residual risks | Can another person reproduce the work? |
 
 Handoff contract: requirement IDs, artifact paths, hypothesis, evidence IDs, decisions, unanswered questions, acceptance tests, owner. A reviewer must challenge the deliverable rather than repeat its author's claims. Keep the director responsible for tradeoffs and ask the user only when risk, cost, scope or delegated authority requires it. Never transmit sensitive inputs to another agent without authorization.
+
+For substantial parallel work load references/craft/parallel-agency.md for file ownership, reviewer isolation and handoff contracts.
