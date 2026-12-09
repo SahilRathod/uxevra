@@ -1,7 +1,8 @@
 // Optional read-only baseline. Requires an already installed Playwright package and browsers.
 // Usage: node scripts/browser_audit.mjs http://localhost:5173/ /tmp/nova-audit / /projects
 import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { resolve, sep } from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const [baseArg, outArg, ...routesArg] = process.argv.slice(2);
@@ -14,7 +15,7 @@ if (!['http:', 'https:'].includes(base.protocol) || !['localhost','127.0.0.1','[
   throw new Error('Only authorized loopback servers are supported');
 }
 const out = resolve(outArg), source = resolve(fileURLToPath(new URL('..', import.meta.url)));
-if (out === source || out.startsWith(source + (process.platform === 'win32' ? '\\' : '/'))) throw new Error('Output must be outside the skill directory');
+if (out === source || out.startsWith(source + sep)) throw new Error('Output must be outside the skill directory');
 const routes = (routesArg.length ? routesArg : ['/']).map(p => {
   const u = new URL(p, base);
   if (u.origin !== base.origin) throw new Error('Routes must stay on the local origin');
@@ -23,9 +24,12 @@ const routes = (routesArg.length ? routesArg : ['/']).map(p => {
 await mkdir(out,{recursive:true});
 let playwright;
 try { playwright = await import('playwright'); }
-catch (error) {
-  await writeFile(resolve(out,'browser-audit.json'),JSON.stringify({status:'blocked',reason:'Playwright is unavailable; no installation attempted',detail:String(error)},null,2));
-  process.exit(1);
+catch (first) {
+  try { const requireFromProject=createRequire(resolve(process.cwd(),'package.json')); playwright=requireFromProject('playwright'); }
+  catch (error) {
+    await writeFile(resolve(out,'browser-audit.json'),JSON.stringify({status:'blocked',reason:'Playwright unavailable in skill or current authorized project; no installation attempted',detail:String(error)},null,2));
+    process.exit(1);
+  }
 }
 const results=[];
 for (const engine of ['chromium','firefox','webkit']) {

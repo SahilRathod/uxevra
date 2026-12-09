@@ -12,7 +12,7 @@ A portable UI/UX design intelligence skill for AI assistants and coding agents.
 
 ## What's new in RC5
 
-A mandatory [reference-to-reality creative workflow](core/creative-acceptance.md) for ambitious projects requires rendered typography, header and hero alternatives, professional asset readiness, a functioning motion/interaction vertical slice and actual user review before full rollout. A rejection cannot be overridden by technical scores. New specialist references cover reference engineering, professional assets, cinematic implementation and rendered visual criticism. [RC5 verification](docs/verification/1.0.0-rc.5-pending.md) tracks limitations.
+A mandatory [reference-to-reality creative workflow](core/creative-acceptance.md) for ambitious projects requires rendered typography, header and hero alternatives, professional asset readiness, a functioning motion/interaction vertical slice and actual user review before full rollout. A rejection cannot be overridden by technical scores. New specialist references cover reference engineering, professional assets, cinematic implementation and rendered visual criticism. The optional `creative_gate` validates revision-bound, hash-pinned review records; it cannot authenticate user approval or determine aesthetic merit. Targeted RC4 adversarial corrections and regression tests are included, pending execution. [RC5 verification](docs/verification/1.0.0-rc.5-pending.md) tracks limitations.
 
 ## What's new in RC4
 

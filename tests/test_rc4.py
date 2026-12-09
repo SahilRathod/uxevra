@@ -24,14 +24,15 @@ class EvidenceRegression(unittest.TestCase):
         dim = {"id":"visual","rating":4,"status":"observed","assessor":assessor}
         locator = self.store("dimension.json",{"kind":"dimension",**dim,"rationale":"independent artifact review"})
         dimensions = [{**dim,"weight":100,"evidence":locator}]
-        case = {"id":"T1","method":"browser","result":"pass","task":"Complete checkout",
-                "expected":"Confirmation appears","observed":"Confirmation appears"}
-        case["evidence"] = self.store("task.json",{"kind":"task",**case,"gate_ids":list(GATES)})
-        gates = []
-        for key in GATES:
-            gate = {"id":key,"status":"verified_pass","task_ids":["T1"]}
+        gates, cases = [], []
+        for index,key in enumerate(GATES):
+            case = {"id":f"T{index}","method":"browser","result":"pass","task":f"Verify {key} in browser",
+                    "expected":"Expected outcome observed","observed":"Expected outcome observed"}
+            case["evidence"] = self.store(f"task{index}.json",{"kind":"task",**case,"gate_ids":[key]})
+            gate = {"id":key,"status":"verified_pass","task_ids":[case["id"]]}
             gates.append({**gate,"evidence":self.store(key+".json",{"kind":"gate",**gate})})
-        return dimensions,gates,[case]
+            cases.append(case)
+        return dimensions,gates,cases
 
     def test_A1_fabricated_text_rejected(self):
         result=evaluate_quality([{"id":"visual","weight":1,"rating":4,"status":"verified","evidence":"trust me"}],
@@ -44,7 +45,7 @@ class EvidenceRegression(unittest.TestCase):
         (self.root/"dimension.json").unlink()
         self.assertEqual(evaluate_quality(d,g,tasks=t,evidence_root=self.root)["coverage"],0)
         d,g,t=self.fixture()
-        (self.root/"task.json").write_text("{}")
+        (self.root/"task0.json").write_text("{}")
         self.assertFalse(evaluate_quality(d,g,tasks=t,evidence_root=self.root)["gates_eligible"])
 
     def test_A3_dom_cannot_satisfy_focus(self):

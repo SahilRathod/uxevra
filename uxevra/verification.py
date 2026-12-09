@@ -14,7 +14,11 @@ PLACEHOLDERS = {"n/a", "na", "none", "todo", "-", "same", "tbd", "unknown", "pla
 
 
 def substantive(value):
-    return isinstance(value, str) and len(value.strip()) >= 2 and value.strip().lower() not in PLACEHOLDERS
+    if not isinstance(value,str):
+        return False
+    normalized = " ".join(value.strip().lower().split()).strip(" .!?:;,-_")
+    return (len(normalized) >= 2 and bool(re.search(r"[a-z0-9]", normalized))
+            and normalized not in PLACEHOLDERS | {"same as above","no change","xx","ok","n/a","na","not needed"})
 
 
 def _finite(value):
@@ -55,9 +59,9 @@ def _method(case):
     text = " ".join(str(case.get(k, "")) for k in ("id", "task")).lower()
     if category in {"human", "assistive_technology", "physical_device"}:
         return category
-    if category == "browser" or re.search(r"focus|viewport|scroll|responsive|keyboard|rendered|overflow|dialog|animation|browser|navigation", text):
+    if category in {"browser","visual","contrast","layout","motion","interaction","accessibility"} or re.search(r"focus|viewport|scroll|responsive|keyboard|rendered|overflow|dialog|animation|browser|navigation|legib|contrast|visible|tap|hover|click|font", text):
         return "browser"
-    return explicit or "browser"
+    return explicit if explicit and category in {"logic","unit","static","security","data","regression"} else "browser"
 
 
 def validate_task_evidence(cases, *, evidence_root=None):
@@ -79,6 +83,18 @@ def validate_task_evidence(cases, *, evidence_root=None):
                         and all(substantive(case.get(field)) and artifact.get(field) == case[field] for field in fields)
                         and isinstance(artifact.get("gate_ids"), list)
                         and all(isinstance(g, str) and g.strip() for g in artifact["gate_ids"]))
+        assertion = case.get("assertion")
+        if assertion is not None:
+            consistent = (isinstance(assertion,dict) and artifact is not None
+                          and artifact.get("assertion")==assertion and assertion.get("operator")=="eq"
+                          and "expected" in assertion and "actual" in assertion
+                          and type(assertion["expected"]) is type(assertion["actual"])
+                          and assertion["expected"]==assertion["actual"]
+                          and assertion["expected"] is not None
+                          and (not isinstance(assertion["expected"],str) or substantive(assertion["expected"])))
+        else:
+            consistent = all(substantive(case.get(f)) for f in ("expected","observed")) and " ".join(case["expected"].casefold().split())==" ".join(case["observed"].casefold().split())
+        matching = matching and consistent
         if result == "fail":
             failed.append(key)
         elif result == "pass" and matching:
@@ -138,6 +154,10 @@ def evaluate_quality(dimensions, gates, findings=(), *, minimum_coverage=100,
         blockers.append(f"task {key}: missing or incompatible evidence")
     if not task_report["complete"] and not (task_report["failed"] or task_report["not_tested"]):
         blockers.append("task ledger required")
+    gate_methods = {"critical_task":{"browser","human"}, "accessibility":{"browser","assistive_technology"},
+                    "security_privacy":{"unit","static","browser"}, "data_integrity":{"unit","browser"},
+                    "regression":{"unit","browser"}}
+    used = set()
     supplied = set()
     for gate in gates:
         key = gate.get("id")
@@ -152,9 +172,13 @@ def evaluate_quality(dimensions, gates, findings=(), *, minimum_coverage=100,
                 or len(set(ids)) != len(ids) or artifact.get("task_ids") != ids
                 or any(i not in task_report["records"] or key not in task_report["records"][i]["gate_ids"] for i in ids)):
             blockers.append(f"gate {key}: verified, matching passed task evidence required")
+        elif key in gate_methods:
+            if any(i in used for i in ids) or not any(task_report["records"][i]["method"] in gate_methods[key] for i in ids):
+                blockers.append(f"gate {key}: distinct domain-specific task and method required")
+            used.update(ids)
     blockers.extend(f"gate {key}: missing" for key in sorted(REQUIRED_GATES - supplied))
     for finding in findings:
-        if str(finding.get("severity", "")).lower() == "critical":
+        if str(finding.get("severity", "")).strip().casefold() in {"critical","blocker","p0","sev1","sev 1"}:
             retest = finding.get("retest_task_id")
             if finding.get("status") != "verified_resolved" or retest not in task_report["records"]:
                 blockers.append(f"critical finding {finding.get('id', 'unidentified')} unresolved")
@@ -175,8 +199,8 @@ def validate_motion_plan(plan):
     fields = ("purpose", "trigger", "start_state", "end_state", "easing", "interrupt", "reduced_motion", "test")
     missing = [field for field in fields if not substantive(plan.get(field))]
     duration = plan.get("duration_ms")
-    if not _finite(duration) or duration < 0:
+    if not _finite(duration) or duration < 0 or duration > 60000:
         missing.append("duration_ms")
-    if substantive(plan.get("start_state")) and plan.get("start_state") == plan.get("end_state"):
+    if substantive(plan.get("start_state")) and " ".join(plan["start_state"].casefold().split()) == " ".join(str(plan.get("end_state","")).casefold().split()):
         missing.append("distinct_end_state")
     return {"complete": not missing, "missing": missing, "performance_verified": False}

@@ -59,7 +59,7 @@ def evaluate_release(
     """Apply release gates without promoting unverified platform support."""
     required = ("structural", "utilities", "fixtures", "packaging")
     blockers = [f"missing {gate} evidence" for gate in required if not evidence.get(gate)]
-    requires_platform = version == "1.0.0" or version.endswith(("rc.2", "rc.3", "rc.4", "rc2", "rc3", "rc4"))
+    requires_platform = version == "1.0.0" or version.endswith(("rc.2", "rc.3", "rc.4", "rc.5", "rc2", "rc3", "rc4", "rc5"))
     if requires_platform and not platform_installation_verified:
         blockers.append("platform installation evidence is required for rc.2 or stable")
     return {"approved": not blockers, "blockers": blockers}
@@ -315,3 +315,6 @@ from .colors import contrast_ratio, validate_contrast_pairs, parse_css_color
 from .routing import route_request
 __all__ += ["contrast_ratio", "evaluate_quality", "validate_task_evidence",
             "validate_motion_plan", "validate_contrast_pairs", "parse_css_color"]
+
+from .creative_gate import creative_gate
+__all__ += ["creative_gate"]
