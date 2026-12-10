@@ -21,3 +21,5 @@ Do not load a module simply because it exists. For a multi-module request, seque
 RC4 routing is multi-intent. Identify every material intent and sequence research/knowledge, creative/experience, engineering/motion, quality and handoff. A pricing-page build requires engineering even if no framework is named. Keyword matches in the helper are suggestions, not a replacement for actual request analysis. Load only the specialist references for these intents.
 
 For ambitious/reference-driven/rejected visual projects load core/creative-acceptance.md and references/craft/reference-engineering.md. Load craft/professional-assets.md for images/3D, craft/cinematic-engineering.md for motion/interaction and craft/visual-critic.md for rendered review. The prototype gate precedes full engineering.
+
+For ambitious or rejected work, route `core/creative-execution.md` after the creative acceptance core and before coding. Load craft typography, composition, professional-assets, cinematic-engineering and visual-critic progressively as the problem demands. Compare previous rendered designs and preserve accepted attributes.

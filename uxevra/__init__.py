@@ -318,3 +318,6 @@ __all__ += ["contrast_ratio", "evaluate_quality", "validate_task_evidence",
 
 from .creative_gate import creative_gate
 __all__ += ["creative_gate"]
+
+from .creative_execution import compare_creative_profiles, check_revision_preservation
+__all__ += ['compare_creative_profiles', 'check_revision_preservation']

@@ -43,15 +43,31 @@ def creative_gate(review, *, evidence_root=None):
     if mode not in {"required", "delegated"}:
         blockers.append("explicit collaboration mode required")
     artifacts = {}
-    for item in review.get("artifacts", []):
+    digests = set()
+    entries = review.get("artifacts", [])
+    if not isinstance(entries, list):
+        blockers.append("artifact collection must be a list")
+        entries = []
+    for item in entries:
+        if not isinstance(item, dict):
+            blockers.append("invalid rendered artifact record")
+            continue
         key = item.get("id")
         if (substantive(key) and key not in artifacts and item.get("revision") == revision
-                and item.get("kind") in REQUIRED and item.get("rendered") is True
+                and isinstance(item.get("kind"), str) and item.get("kind") in REQUIRED and item.get("rendered") is True
                 and _artifact(evidence_root, item)):
+            digest = item["sha256"].lower()
+            if digest in digests:
+                blockers.append("duplicate artifact bytes: distinct creative evidence required")
+                continue
+            digests.add(digest)
             artifacts[key] = item
         else:
             blockers.append("invalid, duplicate, stale or missing rendered artifact")
     criteria = review.get("criteria", {})
+    if not isinstance(criteria, dict):
+        blockers.append("criteria must be an object")
+        criteria = {}
     for key in sorted(REQUIRED):
         item = criteria.get(key)
         if not isinstance(item, dict) or item.get("status") != "reviewed_pass":
@@ -60,7 +76,13 @@ def creative_gate(review, *, evidence_root=None):
         ids = item.get("artifact_ids")
         if not isinstance(ids, list) or not ids or not all(isinstance(i, str) and i in artifacts and artifacts[i]["kind"] == key for i in ids):
             blockers.append(f"{key}: matching rendered artifact required")
-    decisions = [d for d in review.get("decisions", []) if d.get("revision") == revision]
+    decision_entries = review.get("decisions", [])
+    if not isinstance(decision_entries, list):
+        blockers.append("decisions must be a list")
+        decision_entries = []
+    if any(not isinstance(d, dict) for d in decision_entries):
+        blockers.append("invalid decision record")
+    decisions = [d for d in decision_entries if isinstance(d, dict) and d.get("revision") == revision]
     rejected = any(d.get("actor") == "user" and d.get("decision") == "rejected" for d in decisions)
     approved = any(d.get("actor") == "user" and d.get("decision") == "approved"
                    and d.get("scope") == "creative_prototype"

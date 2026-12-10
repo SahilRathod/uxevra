@@ -16,7 +16,9 @@ Load `core/activation-rules.md`, then `core/capability-detection.md`, before cho
 
 ## Mandatory creative workflow
 
-For ambitious, cinematic, reference-driven or rejected visual projects, read `core/creative-acceptance.md` before full implementation. Prove typography, header, hero, opening/scroll motion, meaningful interaction and asset quality with actual rendered prototypes before expanding. Obtain user review at consequential creative decisions unless explicitly delegated. User rejection blocks creative acceptance irrespective of technical scores. Never silently replace a high-ambition design with a low-fidelity substitute.
+For ambitious, cinematic, reference-driven or rejected visual projects, read `core/creative-acceptance.md` and the experimental RC6 `core/creative-execution.md` before full implementation. Compare prior rendered design fingerprints, establish visual identity before coding, protect explicitly accepted elements, and test the hardest creative hypothesis first. Prove typography, header, hero, opening/scroll motion, meaningful interaction and asset quality with actual rendered prototypes before expanding. Obtain user review at consequential creative decisions unless explicitly delegated. User rejection blocks creative acceptance irrespective of technical scores. Never silently replace a high-ambition design with a low-fidelity substitute.
+
+RC6 development increment: creative execution safeguards are experimental; do not infer validated release status from their presence.
 
 ## Operating sequence
 
