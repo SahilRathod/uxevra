@@ -1,5 +1,4 @@
 """Measured visual comparison signals. Optional Pillow; no network or model downloads."""
-import hashlib
 import math
 from pathlib import Path
 
@@ -48,12 +47,16 @@ def analyze_capture(capture):
         raise ValueError("capture exceeds element limit")
     fonts, sizes, aligned, roles, weights = {},{}, {},{},{}
     overflow, narrow, tiny, tight = [],[],[],[]
+    seen, occupied, spacing, headings = set(), set(), {}, []
     for e in elements:
         if not isinstance(e,dict):
             raise ValueError("invalid element")
         key = e.get("id")
         if not isinstance(key,str) or not key:
             raise ValueError("element ID required")
+        if key in seen:
+            raise ValueError("duplicate element ID")
+        seen.add(key)
         x,y,w,h = (e.get(k) for k in ("x","y","width","height"))
         if not all(_number(v) for v in (x,y,w,h)) or w<0 or h<0:
             raise ValueError("invalid geometry")
@@ -67,7 +70,12 @@ def analyze_capture(capture):
             overflow.append(key)
         anchor = str(round(x/width*20)/20)
         aligned[anchor]=aligned.get(anchor,0)+1
-        if not e.get("text"):
+        # Approximate content occupancy (not pixel-level whitespace).
+        if role in {"img","canvas","video","svg","button","input","select"} or e.get("textLength",0):
+            for gy in range(max(0,int(y/height*32)), min(32,math.ceil((y+h)/height*32))):
+                for gx in range(max(0,int(x/width*32)), min(32,math.ceil((x+w)/width*32))):
+                    occupied.add((gx,gy))
+        if not e.get("textLength",0):
             continue
         font, size = e.get("fontFamily"),e.get("fontSize")
         if not isinstance(font,str) or not font or not _number(size) or size<=0:
@@ -81,14 +89,19 @@ def analyze_capture(capture):
         line=e.get("lineHeight")
         if _number(line) and line/size<1.05:
             tight.append(key)
-        if len(str(e["text"]))>80 and w/size<12:
+        letter=str(e.get("letterSpacing","normal"))
+        spacing[letter]=spacing.get(letter,0)+1
+        if role in {"h1","h2","h3","h4","h5","h6"}:
+            headings.append({"role":role,"size_px":size,"font":font,"weight":weight})
+        if e["textLength"]>80 and w/size<12:
             narrow.append(key)
     return {"typography":{"declared_font_stacks":fonts,"size_histogram_px":sizes,
-                          "weights":weights,"small_text_review":tiny,
+                          "weights":weights,"letter_spacing_histogram":spacing,"heading_styles":headings,"small_text_review":tiny,
                           "tight_line_height_review":tight,"narrow_text_review":narrow,
                           "font_faces":capture.get("fontFaces",[])},
             "layout":{"role_counts":roles,"left_anchor_histogram":aligned,
-                      "horizontal_overflow_review":overflow},
+                      "horizontal_overflow_review":overflow,"content_grid_occupancy":round(len(occupied)/1024,4),
+                      "capture_truncated":bool(capture.get("truncated"))},
             "note":"Computed stacks are not proof of glyph-level font choice. Geometry may include intentional offscreen content. Findings require visual review."}
 
 def compare_reference(candidate, reference, candidate_capture, reference_capture):
