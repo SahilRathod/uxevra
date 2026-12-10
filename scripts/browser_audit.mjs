@@ -57,6 +57,24 @@ for (const engine of ['chromium','firefox','webkit']) {
         await page.locator('body').waitFor({timeout:5000});
         record.httpStatus=response?.status();
         record.document=await page.evaluate(()=>({title:document.title,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),headings:document.querySelectorAll('h1').length,brokenImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}));
+        await page.evaluate(()=>document.fonts.ready);
+        record.visualCapture=await page.evaluate(()=>{
+          const visible=[...document.querySelectorAll('body *')].filter(e=>{
+            const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+            return r.width>0 && r.height>0 && r.bottom>0 && r.top<innerHeight && s.visibility==='visible' && s.display!=='none' && Number(s.opacity)>0;
+          });
+          const candidates=visible.filter(e=>e.matches('h1,h2,h3,h4,h5,h6,nav,header,main,section,article,aside,footer,button,a,input,select,img,canvas,video,svg') || [...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+          return {width:innerWidth,height:innerHeight,totalCandidates:candidates.length,truncated:candidates.length>2000,
+            fontFaces:[...document.fonts].map(f=>({family:f.family,status:f.status,weight:f.weight,style:f.style})),
+            elements:candidates.slice(0,2000).map((e,i)=>{
+              const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+              const text=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').slice(0,160);
+              return {id:'element-'+i,role:e.getAttribute('role')||e.tagName.toLowerCase(),x:r.x,y:r.y,width:r.width,height:r.height,
+                text,fontFamily:s.fontFamily,fontSize:parseFloat(s.fontSize),fontWeight:s.fontWeight,
+                lineHeight:s.lineHeight==='normal'?null:parseFloat(s.lineHeight),letterSpacing:s.letterSpacing,
+                fontStyle:s.fontStyle,fontStretch:s.fontStretch,fontVariationSettings:s.fontVariationSettings};
+            })};
+        });
         const screenshot=engine+'-'+width+'-'+index+'.png';
         await page.screenshot({path:resolve(out,screenshot),fullPage:true,timeout:10000});
         record.screenshot=screenshot;
