@@ -68,9 +68,9 @@ for (const engine of ['chromium','firefox','webkit']) {
             fontFaces:[...document.fonts].map(f=>({family:f.family,status:f.status,weight:f.weight,style:f.style})),
             elements:candidates.slice(0,2000).map((e,i)=>{
               const r=e.getBoundingClientRect(),s=getComputedStyle(e);
-              const text=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').slice(0,160);
+              const textLength=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').length;
               return {id:'element-'+i,role:e.getAttribute('role')||e.tagName.toLowerCase(),x:r.x,y:r.y,width:r.width,height:r.height,
-                text,fontFamily:s.fontFamily,fontSize:parseFloat(s.fontSize),fontWeight:s.fontWeight,
+                textLength,fontFamily:s.fontFamily,fontSize:parseFloat(s.fontSize),fontWeight:s.fontWeight,
                 lineHeight:s.lineHeight==='normal'?null:parseFloat(s.lineHeight),letterSpacing:s.letterSpacing,
                 fontStyle:s.fontStyle,fontStretch:s.fontStretch,fontVariationSettings:s.fontVariationSettings};
             })};
