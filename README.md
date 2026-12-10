@@ -10,6 +10,10 @@ A portable UI/UX design intelligence skill for AI assistants and coding agents.
 
 [What is UXEVRA?](#what-is-uxevra) · [Intelligence architecture](#intelligence-architecture) · [Quick start](#quick-start) · [Utilities](#optional-python-utilities) · [Testing](#testing-and-release-validation) · [Roadmap](#development-roadmap)
 
+## RC6 development preview
+
+The creative execution increment adds reference-led art direction, annotated structural repetition checks, approved-attribute preservation and hardened creative evidence validation. See [RC6 development status](docs/verification/1.0.0-rc.6-development.md). It is not a validated release; the package metadata remains RC5 pending verification.
+
 ## What's new in RC5
 
 A mandatory [reference-to-reality creative workflow](core/creative-acceptance.md) for ambitious projects requires rendered typography, header and hero alternatives, professional asset readiness, a functioning motion/interaction vertical slice and actual user review before full rollout. A rejection cannot be overridden by technical scores. New specialist references cover reference engineering, professional assets, cinematic implementation and rendered visual criticism. The optional `creative_gate` validates revision-bound, hash-pinned review records; it cannot authenticate user approval or determine aesthetic merit. Targeted RC4 adversarial corrections and regression tests are included, pending execution. [RC5 verification](docs/verification/1.0.0-rc.5-pending.md) tracks limitations.
