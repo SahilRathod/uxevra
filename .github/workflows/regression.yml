@@ -1,0 +1,35 @@
+name: UXEVRA regression
+on:
+  pull_request:
+  push:
+    branches: [master, 'rc6/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install optional visual dependency
+        run: python -m pip install 'Pillow>=10,<13'
+      - name: Regression tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Browser audit syntax
+        run: node --check scripts/browser_audit.mjs
+      - name: Release verifier
+        run: python -B scripts/verify_release.py --output "${{ runner.temp }}/uxevra-verification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/uxevra-verification/release-report.json
+          if-no-files-found: warn
