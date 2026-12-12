@@ -2,6 +2,9 @@
 
 Use for ambitious, cinematic, rejected or deliberately original work, before RC5's creative gate. Do not confuse novelty of subject with quality of execution. Preserve the twelve foundational pillars.
 
+## Mandatory pre-design checkpoints
+Apply core/research-and-design-consent.md. Show the actual R&D findings to the user before research-driven implementation; present image-backed options and obtain explicit selection for unresolved visuals, typography, palette and layout. Disposable mockups can support the decision. Preserve selected attributes and do not treat autonomous execution as visual approval.
+
 ## 1. Baseline and ambition
 Record the brief, meaningful visitor task, ambition, explicit dislikes, approved elements, prior rendered designs and actual host capabilities. Compare previous designs if available; absence of history is a limitation, not proof of originality. Keep approval at the element level: an approved planet and camera motion do not approve its typography or navigation. User delegation permits autonomous reversible experiments, not a claim of human acceptance.
 

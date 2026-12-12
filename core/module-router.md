@@ -23,3 +23,5 @@ RC4 routing is multi-intent. Identify every material intent and sequence researc
 For ambitious/reference-driven/rejected visual projects load core/creative-acceptance.md and references/craft/reference-engineering.md. Load craft/professional-assets.md for images/3D, craft/cinematic-engineering.md for motion/interaction and craft/visual-critic.md for rendered review. The prototype gate precedes full engineering.
 
 For ambitious or rejected work, route `core/creative-execution.md` after the creative acceptance core and before coding. Load craft typography, composition, professional-assets, cinematic-engineering and visual-critic progressively as the problem demands. Compare previous rendered designs and preserve accepted attributes.
+
+Always route core/research-and-design-consent.md when R&D is performed or a visual choice is needed. This universal checkpoint is independent of project ambition and precedes creative implementation. Use templates/design-selection-review.md to present findings and actual image examples for decisions.

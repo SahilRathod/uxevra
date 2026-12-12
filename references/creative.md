@@ -16,3 +16,6 @@ Concept comparison, selected rationale, typography scale, color roles, grid and 
 For high-ambition visual work, load only the applicable deep references: craft/typography.md, craft/color.md, craft/composition.md and craft/domain-patterns.md. Use their worked examples as starting experiments, not design presets.
 
 For ambitious work use core/creative-acceptance.md, craft/reference-engineering.md, craft/professional-assets.md and craft/visual-critic.md. Render typography/header/hero alternatives at actual scale and seek required creative decisions before full rollout.
+
+## Image-backed selection before implementation
+For every new or unresolved visual direction, font style, palette or layout, apply core/research-and-design-consent.md even for ordinary projects. Present actual reference images or rendered visual options, compare briefly and ask which to use. Do not implement until selected; reuse exact approved choices. Text-only choices and blanket delegation are insufficient.

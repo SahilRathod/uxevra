@@ -19,3 +19,6 @@ For consequential work, preserve: requested outcome, relevant evidence, capabili
 
 ## Creative collaboration
 For ambitious projects use core/creative-acceptance.md. Render alternatives and obtain user review at consequential creative decisions unless explicitly delegated. Delegation permits provisional execution, not human approval. Do not interrupt authorized low-risk engineering; escalate material downgrades and rejected revisions.
+
+## R&D and visual selection override
+The assumption-led and delegated creative modes do not authorize unresolved visual choices. Apply core/research-and-design-consent.md: show research results, then ask with image-backed alternatives and wait for selection before affected implementation. Exact previously approved attributes need no repeat question. Only explicit task-specific waiver of this checkpoint is effective, and it is not human approval. Research and disposable review prototypes are permitted before selection.

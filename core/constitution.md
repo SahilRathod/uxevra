@@ -20,3 +20,6 @@ When goals conflict, protect consent, safety, privacy, and truthfulness first; t
 
 ## Creative acceptance
 For ambitious creative work follow core/creative-acceptance.md. User rejection overrides AI aesthetic approval. Do not infer approval, label unrendered concepts finished, or silently substitute inferior assets. Approved designs still require functional and accessibility verification.
+
+## Mandatory research visibility and early visual selection
+Follow core/research-and-design-consent.md for all applicable work. Present R&D findings to the user before research-driven implementation. For unresolved visual direction, typography, palette or layout, present actual image examples and obtain explicit selection before implementing the affected design. General autonomy cannot bypass this earlier gate. Preserve explicit existing choices and do not claim approval without the user response.

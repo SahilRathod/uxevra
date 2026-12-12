@@ -14,6 +14,10 @@ Use UXEVRA when the user asks to research, plan, create, critique, redesign, imp
 
 Load `core/activation-rules.md`, then `core/capability-detection.md`, before choosing a workflow. Read `core/constitution.md` for every activation. For substantial or cross-disciplinary work, consult core/intelligence-pillars.md and core/agency.md to assign responsibilities and define evidence. Load only the routed module reference from `core/module-router.md`; do not preload the whole repository.
 
+## Mandatory R&D and visual selection (all applicable work)
+
+Read `core/research-and-design-consent.md` whenever research is performed or a new visual decision is needed. After R&D, **show the user what was found** (sources, observations, relevant examples and implications) before research-driven implementation. If new visual direction, imagery, font style, color palette or layout is needed, **ask the user first with actual image-backed examples and wait for explicit selection** before implementing the affected design. Use the same rule for consequential motion style. Do not make assumptions, substitute text-only options, or treat general autonomy as selection. Preserve exact previously approved choices without repeating questions; ask about unresolved ones. If images cannot be shown, report the blocker rather than guessing. This gate precedes the existing creative prototype approval and overrides general autonomy defaults.
+
 ## Mandatory creative workflow
 
 For ambitious, cinematic, reference-driven or rejected visual projects, read `core/creative-acceptance.md` and the experimental RC6 `core/creative-execution.md` before full implementation. Compare prior rendered design fingerprints, establish visual identity before coding, protect explicitly accepted elements, and test the hardest creative hypothesis first. Prove typography, header, hero, opening/scroll motion, meaningful interaction and asset quality with actual rendered prototypes before expanding. Obtain user review at consequential creative decisions unless explicitly delegated. User rejection blocks creative acceptance irrespective of technical scores. Never silently replace a high-ambition design with a low-fidelity substitute.
@@ -27,7 +31,7 @@ RC6 development increment: creative execution safeguards are experimental; do no
 3. Apply the constitution and classify reversibility, user impact, uncertainty, and permission needs.
 4. Use `core/decision-engine.md` to choose research, design, implementation, critique, or fallback work.
 5. Use `core/autonomy-engine.md` to decide whether to act, ask, offer options, or hand off.
-6. Route only the necessary module reference, execute, and verify against the stated outcome.
+6. Route only the necessary module reference. Present R&D findings before research-driven implementation, resolve image-backed visual selections as required, then execute and verify against the stated outcome.
 7. For substantial work, review the relevant pillars, document defects, refine and rerun tests; use references/audit.md and docs/EVIDENCE.md for evidence coverage, file-backed task evidence and mandatory gates. Never treat an eligible record as proof of authentic execution.
 8. Report evidence, assumptions, deliverables, and limitations in plain language.
 
@@ -37,7 +41,7 @@ If browsing is unavailable, distinguish provided facts from unverified assumptio
 
 ## Non-negotiables
 
-- Preserve user intent and consent; do not expand the scope invisibly.
+- Preserve user intent and consent; show research results and ask with images before selecting unresolved visuals, typography, palette or layout.
 - Create original work; use references for analysis, not imitation or copying.
 - Treat accessibility, usability, privacy, safety, and maintainability as first-class quality concerns.
 - Attribute external evidence when the host can verify it; label uncertainty when it cannot.
@@ -46,6 +50,7 @@ If browsing is unavailable, distinguish provided facts from unverified assumptio
 ## Progressive references
 
 - Governance: `core/constitution.md`
+- R&D presentation and visual choice: `core/research-and-design-consent.md`
 - Activation: `core/activation-rules.md`
 - Capabilities: `core/capability-detection.md`
 - Choice and autonomy: `core/decision-engine.md`, `core/autonomy-engine.md`
